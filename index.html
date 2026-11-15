@@ -533,6 +533,12 @@ tr.cur{cursor:pointer}
 .dm-comp{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line,#e2e8f0);align-items:flex-end}
 .dm-comp textarea{resize:none;border-radius:14px}
 @media (max-width:768px){.dm{height:calc(100vh - 190px)}.dm-list{width:100%}.dm .dm-pane{display:none}.dm.has-open .dm-list{display:none}.dm.has-open .dm-pane{display:flex}}
+.sig-card{border:1px solid var(--line);border-radius:14px;padding:14px;height:100%}
+.sig-img,.sig-prev{height:110px;border-radius:10px;display:flex;align-items:center;justify-content:center;background-color:#fff;background-image:linear-gradient(45deg,#f1f5f9 25%,transparent 25%),linear-gradient(-45deg,#f1f5f9 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#f1f5f9 75%),linear-gradient(-45deg,transparent 75%,#f1f5f9 75%);background-size:16px 16px;background-position:0 0,0 8px,8px -8px,-8px 0;border:1px dashed #cbd5e1;padding:8px}
+.sig-img img,.sig-prev img{max-height:100%;max-width:100%;object-fit:contain}
+.sig-pad{width:100%;aspect-ratio:3/1;background:#fff;border:2px dashed #cbd5e1;border-radius:12px;touch-action:none;cursor:crosshair;display:block}
+.sig-ink{width:26px;height:26px;border-radius:50%;padding:0;border:2px solid #fff;box-shadow:0 0 0 1px #cbd5e1}
+.sig-sum{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
 </style>
 </head>
 <body>
@@ -2784,7 +2790,7 @@ const CERT_DESIGNS = {
 function certHtml(tpl, d) {
   ensureDesignFonts();
   const t = CERT_DESIGNS[tpl] || CERT_DESIGNS.classic;
-  const signers = [[d.sig1, d.sig1t], [d.sig2, d.sig2t]].filter(x => x[0]).map(x => ({ name: x[0], title: x[1] }))
+  const signers = [[d.sig1, d.sig1t, d.sig1img], [d.sig2, d.sig2t, d.sig2img]].filter(x => x[0]).map(x => ({ name: x[0], title: x[1], img: x[2] || '' }))
     .concat((d.partners || []).filter(p => p.sigName).map(p => ({ name: p.sigName, title: p.sigTitle, img: p.sigImg }))).slice(0, 4);
   const half = Math.ceil(signers.length / 2);
   const dd = Object.assign({}, d, { accent: d.accent || t.accent, qr: qrData(d.verifyUrl), dateText: longDate(d.date), signers: signers, sigL: signers.slice(0, half), sigR: signers.slice(half) });
@@ -2793,7 +2799,7 @@ function certHtml(tpl, d) {
 }
 function certSampleData() {
   const s = Object.assign({}, S.pub.settings, (S.adm && S.adm.settings) || {}, S.certDraft || {});
-  return { name: 'Adaeze Okafor', programme: 'Power BI for Business Intelligence', date: new Date().toISOString().slice(0, 10), id: 'CRT-00042', code: '7KQ2M9XH4P', verifyUrl: pageUrl('cert', '7KQ2M9XH4P'), duration: '6 weeks', note: s.CERT_NOTE || '', extra: S.certSampleExtra === false ? [] : [{ label: 'Grade', value: 'Distinction' }, { label: 'Hours', value: '40' }], academy: s.ACADEMY_NAME, logo: S.logoData || '', accent: s.CERT_ACCENT || '', sig1: s.CERT_SIGNATORY, sig1t: s.CERT_SIGNATORY_TITLE, sig2: s.CERT_SIGNATORY2, sig2t: s.CERT_SIGNATORY2_TITLE, partners: (S.partners || []).filter(p => (S.certPrevPartners || []).includes(p.PartnerID)).map(partnerPreviewData) };
+  return { name: 'Adaeze Okafor', programme: 'Power BI for Business Intelligence', date: new Date().toISOString().slice(0, 10), id: 'CRT-00042', code: '7KQ2M9XH4P', verifyUrl: pageUrl('cert', '7KQ2M9XH4P'), duration: '6 weeks', note: s.CERT_NOTE || '', extra: S.certSampleExtra === false ? [] : [{ label: 'Grade', value: 'Distinction' }, { label: 'Hours', value: '40' }], academy: s.ACADEMY_NAME, logo: S.logoData || '', accent: s.CERT_ACCENT || '', sig1: s.CERT_SIGNATORY, sig1t: s.CERT_SIGNATORY_TITLE, sig2: s.CERT_SIGNATORY2, sig2t: s.CERT_SIGNATORY2_TITLE, sig1img: (S.imgCache || {})[safeUrl(s.CERT_SIGNATURE_URL)] || safeUrl(s.CERT_SIGNATURE_URL), sig2img: (S.imgCache || {})[safeUrl(s.CERT_SIGNATURE2_URL)] || safeUrl(s.CERT_SIGNATURE2_URL), partners: (S.partners || []).filter(p => (S.certPrevPartners || []).includes(p.PartnerID)).map(partnerPreviewData) };
 }
 
 
@@ -2900,6 +2906,7 @@ function drawCertTemplates() {
         <div class="form-check form-switch m-0"><input class="form-check-input" type="checkbox" id="ownCol" ${dr.CERT_ACCENT ? '' : 'checked'} onchange="S.certDraft.CERT_ACCENT=this.checked?'':'#7c3aed';drawCertTemplates()"><label class="form-check-label small" for="ownCol">Use each design's own colour</label></div></div>
       <div class="form-text mb-3">Tip: use your brand colour for a consistent look.</div>
       ${[['CERT_SIGNATORY', 'Signatory 1 name'], ['CERT_SIGNATORY_TITLE', 'Signatory 1 title'], ['CERT_SIGNATORY2', 'Signatory 2 name (optional)'], ['CERT_SIGNATORY2_TITLE', 'Signatory 2 title']].map(f => `<div class="mb-2"><label class="form-label">${f[1]}</label><input class="form-control" value="${esc(dr[f[0]] || '')}" onchange="S.certDraft['${f[0]}']=this.value;drawCertTemplates()"></div>`).join('')}
+      <div class="small mb-3"><i class="fa-solid fa-signature me-1 text-primary"></i>Signature images: <a onclick="nav('team','signatures')">Team &amp; Instructors → Signatures</a></div>
       <label class="form-label mt-1" for="cNote">Additional text on every certificate</label><textarea class="form-control mb-1" id="cNote" rows="2" maxlength="400" placeholder="e.g. This {{duration}} programme included 40 hours of hands-on projects." oninput="S.certDraft.CERT_NOTE=this.value;clearTimeout(S._cn);S._cn=setTimeout(drawCertTemplates,600)">${esc(dr.CERT_NOTE || '')}</textarea>
       <div class="form-text mb-2">Optional. You can use {{student_name}}, {{programme}}, {{duration}}, {{date}}. Extra details (grade, hours…) are added when you issue each certificate.</div>
       <div class="form-check form-switch mb-3"><input class="form-check-input" type="checkbox" id="cSmpEx" ${S.certSampleExtra === false ? '' : 'checked'} onchange="S.certSampleExtra=this.checked;drawCertTemplates()"><label class="form-check-label small" for="cSmpEx">Show sample extra details in previews</label></div>
@@ -6944,9 +6951,9 @@ async function imgData(u) {
 }
 async function docImgs(dc) {
   try { await loadLib('qr'); } catch (e) {}
-  const [photo, logo, sig] = await Promise.all([imgData(dc.staff.photo), loadLogoData(), imgData(dc.docs.signature)]);
+  const [photo, logo, sig, idSig] = await Promise.all([imgData(dc.staff.photo), loadLogoData(), imgData(dc.docs.signature), imgData(dc.docs.idSignature)]);
   const ok = x => String(x || '').indexOf('data:image') === 0 ? x : '';
-  return { photo: ok(photo), logo: ok(logo), sig: ok(sig), qr: qrData(dc.verifyUrl) };
+  return { photo: ok(photo), logo: ok(logo), sig: ok(sig), idSig: ok(idSig), qr: qrData(dc.verifyUrl) };
 }
 function addYears(n) { const d = new Date(); d.setFullYear(d.getFullYear() + (Number(n) || 2)); return d; }
 function docMerge(t, dc) {
@@ -6969,7 +6976,7 @@ function idCardHtml(dc, side, im) {
         <div style="margin-top:34px;font-size:21px;line-height:1.7;color:#334155">${d.address ? `<div><b>Address:</b> ${esc(d.address)}</div>` : ''}${d.phone ? `<div><b>Phone:</b> ${esc(d.phone)}</div>` : ''}${d.email ? `<div><b>Email:</b> ${esc(d.email)}</div>` : ''}<div><b>Web:</b> ${esc(String(d.website || '').replace(/^https?:\W+/, ''))}</div></div>
       </div>
       <div style="position:absolute;left:50px;right:50px;bottom:110px;display:flex;justify-content:center;align-items:flex-end">
-        <div style="text-align:center;min-width:280px">${im.sig ? `<img src="${im.sig}" style="height:70px;max-width:240px;object-fit:contain;display:block;margin:0 auto">` : '<div style="height:70px"></div>'}<div style="border-top:2px solid #0f172a;padding-top:6px;font-size:18px;font-weight:700">${esc(d.signatory || 'Authorised signatory')}</div><div style="font-size:16px;color:#64748b">${esc(d.signatoryTitle || '')}</div></div>
+        <div style="text-align:center;min-width:280px">${im.idSig ? `<img src="${im.idSig}" style="height:80px;max-width:280px;object-fit:contain;display:block;margin:0 auto">` : '<div style="height:70px"></div>'}<div style="border-top:2px solid #0f172a;padding-top:6px;font-size:18px;font-weight:700">${esc(d.idSignatory || 'Authorised signatory')}</div><div style="font-size:16px;color:#64748b">${esc(d.idSignatoryTitle || '')}</div></div>
       </div>
       <div style="position:absolute;left:0;right:0;bottom:0;height:64px;background:${c};color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:3px;font-weight:700">${esc(st.staffNo)}</div>`);
   }
@@ -7119,10 +7126,11 @@ function renderStaffVerify(code) {
 // ── Admin: Team & Instructors
 ADMIN_PAGES.team = async function (main, arg) {
   const t = await call('teamList'); S.team = t; await loadLookups();
-  const tab = arg === 'templates' ? 'templates' : 'staff', owed = t.staff.reduce((s, x) => s + Math.max(0, x.balance), 0);
+  const tab = ['templates', 'signatures'].indexOf(arg) >= 0 ? arg : 'staff', owed = t.staff.reduce((s, x) => s + Math.max(0, x.balance), 0);
   main.innerHTML = pageHead('Team & Instructors', 'Create staff accounts, assign programmes and earning shares, issue appointment letters and ID cards, and record payouts.', `<button class="btn btn-grad" onclick="staffDialog()"><i class="fa-solid fa-user-plus me-1"></i>Add staff</button>`) +
-    `<ul class="nav nav-pills mb-3 gap-1"><li class="nav-item"><a class="nav-link ${tab === 'staff' ? 'active' : ''}" onclick="nav('team')"><i class="fa-solid fa-users me-1"></i>Staff</a></li><li class="nav-item"><a class="nav-link ${tab === 'templates' ? 'active' : ''}" onclick="nav('team','templates')"><i class="fa-solid fa-swatchbook me-1"></i>Letter & ID card templates</a></li></ul><div id="teamBody"></div>`;
+    `<ul class="nav nav-pills mb-3 gap-1"><li class="nav-item"><a class="nav-link ${tab === 'staff' ? 'active' : ''}" onclick="nav('team')"><i class="fa-solid fa-users me-1"></i>Staff</a></li><li class="nav-item"><a class="nav-link ${tab === 'signatures' ? 'active' : ''}" onclick="nav('team','signatures')"><i class="fa-solid fa-signature me-1"></i>Signatures</a></li><li class="nav-item"><a class="nav-link ${tab === 'templates' ? 'active' : ''}" onclick="nav('team','templates')"><i class="fa-solid fa-swatchbook me-1"></i>Letter & ID card templates</a></li></ul><div id="teamBody"></div>`;
   if (tab === 'templates') return drawTeamTemplates();
+  if (tab === 'signatures') return drawSignatures();
   $('#teamBody').innerHTML = `<div class="row g-3 mb-4"><div class="col-6 col-lg-3">${statCard('fa-users', 'blue', t.staff.length, 'Staff accounts')}</div><div class="col-6 col-lg-3">${statCard('fa-chalkboard-user', 'purple', t.staff.filter(x => x.role === 'INSTRUCTOR').length, 'Instructors')}</div><div class="col-6 col-lg-3">${statCard('fa-user-clock', 'amber', t.staff.filter(x => x.mustChange).length, 'Awaiting first login')}</div><div class="col-6 col-lg-3">${statCard('fa-wallet', 'green', money(owed), 'Earnings owed')}</div></div>
     <div class="card-x"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Staff</th><th>Role</th><th>Programmes</th><th>Balance</th><th>Status</th><th></th></tr></thead><tbody>${t.staff.map(x => `<tr>
       <td><div class="d-flex align-items-center gap-2">${staffPhoto(x.photo, x.name, 40)}<div><div class="fw-semibold">${esc(x.name)}</div><div class="small-muted">${esc(x.email)}</div><div class="small-muted">${esc(x.staffNo)}</div></div></div></td>
@@ -7252,8 +7260,7 @@ function drawTeamTemplates() {
   $('#teamBody').innerHTML = `<div class="row g-4"><div class="col-xl-7"><form class="card-x mb-4" onsubmit="saveTeamTpl(event)"><h6 class="ttl"><i class="fa-solid fa-file-signature text-primary"></i>Appointment letter</h6>
       <label class="form-label">Letter text</label><textarea class="form-control font-monospace small" name="APPOINTMENT_LETTER" id="tplLetter" rows="16" oninput="tplPreview()">${esc(c.APPOINTMENT_LETTER || S.team.letterDefault)}</textarea>
       <div class="small-muted mt-1 mb-2">Leave a blank line between paragraphs. A line in CAPITALS becomes a heading. Click to insert:</div><div class="d-flex flex-wrap gap-1 mb-3">${LETTER_FIELDS.map(f => `<button type="button" class="btn btn-sm btn-light py-0" onclick="insField('{{${f}}}')">{{${f}}}</button>`).join('')}<button type="button" class="btn btn-sm btn-link py-0" onclick="$('#tplLetter').value=S.team.letterDefault;tplPreview()">Reset to default</button></div>
-      <div class="row g-3"><div class="col-md-6"><label class="form-label">Signatory name</label><input class="form-control" name="LETTER_SIGNATORY" value="${esc(c.LETTER_SIGNATORY || d.signatory)}" oninput="tplPreview()"></div><div class="col-md-6"><label class="form-label">Signatory title</label><input class="form-control" name="LETTER_SIGNATORY_TITLE" value="${esc(c.LETTER_SIGNATORY_TITLE || d.signatoryTitle)}" oninput="tplPreview()"></div>
-      <div class="col-12"><label class="form-label">Signature image</label><div class="d-flex align-items-center gap-3">${d.signature ? `<img src="${esc(d.signature)}" style="height:44px;max-width:180px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px">` : ''}<input class="form-control" type="file" accept="image/png,image/jpeg,image/webp" id="sigFile"></div><div class="form-text">A PNG with a transparent background looks best. Used on letters and ID cards.</div></div></div>
+      <div class="sig-sum"><div class="d-flex align-items-center gap-3">${d.signature ? `<img src="${esc(safeUrl(d.signature))}" style="height:40px;max-width:150px;object-fit:contain">` : '<i class="fa-solid fa-signature fa-lg text-muted"></i>'}<div class="flex-fill small"><div class="fw-semibold">Letter signed by: ${esc(d.signatory || 'not set')}${d.signatoryTitle ? ', ' + esc(d.signatoryTitle) : ''}</div><div class="small-muted">ID card signed by: ${esc(d.idSignatory || 'not set')}</div></div><button type="button" class="btn btn-sm btn-soft" onclick="nav('team','signatures')"><i class="fa-solid fa-signature me-1"></i>Manage signatures</button></div></div>
       <h6 class="ttl mt-4"><i class="fa-solid fa-id-badge text-primary"></i>Staff ID card</h6>
       <div class="row g-3"><div class="col-md-4"><label class="form-label">Design</label><select class="form-select" name="ID_CARD_TEMPLATE" onchange="tplPreview()"><option value="modern" ${c.ID_CARD_TEMPLATE === 'modern' ? 'selected' : ''}>Modern (round photo)</option><option value="classic" ${c.ID_CARD_TEMPLATE === 'classic' ? 'selected' : ''}>Classic (side band)</option></select></div><div class="col-md-4"><label class="form-label">Colour</label><input class="form-control form-control-color w-100" type="color" name="ID_CARD_COLOR" value="${esc(c.ID_CARD_COLOR)}" oninput="tplPreview()"></div><div class="col-md-4"><label class="form-label">Valid for (years)</label><input class="form-control" type="number" min="1" max="10" name="ID_VALID_YEARS" value="${esc(c.ID_VALID_YEARS)}" oninput="tplPreview()"></div>
       <div class="col-12"><label class="form-label">Back of card text</label><textarea class="form-control" name="ID_CARD_BACK" rows="3" oninput="tplPreview()">${esc(c.ID_CARD_BACK || d.idBack)}</textarea></div>
@@ -7269,7 +7276,7 @@ function tplPreview() {
   clearTimeout(_tplT);
   _tplT = setTimeout(async () => {
     const f = $('#teamBody form'); if (!f) return;
-    const v = Object.fromEntries(new FormData(f).entries()), d = Object.assign({}, S.team.docs, { letter: v.APPOINTMENT_LETTER, signatory: v.LETTER_SIGNATORY, signatoryTitle: v.LETTER_SIGNATORY_TITLE, idColor: v.ID_CARD_COLOR, idTemplate: v.ID_CARD_TEMPLATE, idValidYears: v.ID_VALID_YEARS, idBack: v.ID_CARD_BACK });
+    const v = Object.fromEntries(new FormData(f).entries()), d = Object.assign({}, S.team.docs, { letter: v.APPOINTMENT_LETTER, idColor: v.ID_CARD_COLOR, idTemplate: v.ID_CARD_TEMPLATE, idValidYears: v.ID_VALID_YEARS, idBack: v.ID_CARD_BACK });
     const me = S.team.staff.find(x => x.userId === S.user.userId) || S.team.staff[0] || {};
     const dc = { docs: d, staff: Object.assign({ name: 'Ada Okafor', title: 'Instructor', staffNo: (v.STAFF_ID_PREFIX || 'ACA').toUpperCase() + '/INS/0007', email: 'ada@example.com', sharePct: v.DEFAULT_SHARE_PCT || 40, startDate: new Date().toISOString().slice(0, 10), department: 'Data Analytics', role: 'INSTRUCTOR' }, me.photo ? { photo: me.photo } : {}), letterTerms: 'You will teach two weekend cohorts each quarter.', letterIssued: '', programmes: ['Power BI Masterclass'], verifyUrl: S.team.docs.website };
     if (!S.tplImgs) S.tplImgs = await docImgs(dc);
@@ -7284,10 +7291,105 @@ async function saveTeamTpl(ev) {
   v.DM_STUDENTS = $('#dmStud').checked; v.STAFF_ID_PREFIX = String(v.STAFF_ID_PREFIX || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
   if (v.APPOINTMENT_LETTER.trim() === String(S.team.letterDefault).trim()) v.APPOINTMENT_LETTER = '';
   await busy($('button[type=submit]', f), async () => {
-    const payload = { settings: v }, sf = $('#sigFile');
-    if (sf && sf.files[0]) payload._uploads = { LETTER_SIGNATURE_URL: await readFile(sf.files[0]) };
+    const payload = { settings: v };
     await call('saveSettings', payload); S.tplImgs = null; toast('Templates saved.'); nav('team', 'templates');
   });
+}
+// ── Signature library (Team → Signatures)
+const SIG_USES = [['letter', 'Appointment letter', 'fa-file-signature'], ['id', 'Staff ID card', 'fa-id-badge'], ['cert1', 'Certificates (signatory 1)', 'fa-award'], ['cert2', 'Certificates (signatory 2)', 'fa-award']];
+async function drawSignatures() {
+  const host = $('#teamBody'); host.innerHTML = spin();
+  const d = await call('signatureList'); S.sigs = d;
+  host.innerHTML = `<div class="row g-4"><div class="col-xl-8"><div class="card-x"><div class="d-flex justify-content-between align-items-center mb-3"><h6 class="ttl mb-0"><i class="fa-solid fa-signature text-primary"></i>Signatures</h6><button class="btn btn-grad btn-sm" onclick="sigDialog()"><i class="fa-solid fa-plus me-1"></i>Add signature</button></div>
+    ${d.list.length ? `<div class="row g-3">${d.list.map(x => `<div class="col-md-6"><div class="sig-card"><div class="sig-img"><img src="${esc(safeUrl(x.url))}" alt="Signature of ${esc(x.name)}"></div><div class="fw-bold mt-2">${esc(x.name)}</div><div class="small-muted">${esc(x.title || '')}</div>
+      <div class="mt-2">${x.uses.length ? x.uses.map(u => `<span class="badge-s bs-success me-1 mb-1"><i class="fa-solid ${(SIG_USES.find(s => s[0] === u) || [])[2]} me-1"></i>${esc((SIG_USES.find(s => s[0] === u) || [])[1])}</span>`).join('') : '<span class="small-muted">Not used on any document</span>'}</div>
+      <div class="d-flex gap-2 mt-3"><button class="btn btn-sm btn-soft" onclick="sigDialog('${esc(x.id)}')"><i class="fa-solid fa-pen me-1"></i>Edit / use</button><button class="btn btn-sm btn-light text-danger" onclick="sigDelete('${esc(x.id)}')"><i class="fa-solid fa-trash"></i></button></div></div></div>`).join('')}</div>`
+      : empty('fa-signature', 'No signatures yet', 'Upload a photo or scan of a signature, or draw one. Then choose which documents it appears on.', `<button class="btn btn-grad" onclick="sigDialog()">Add signature</button>`)}</div></div>
+    <div class="col-xl-4"><div class="card-x"><h6 class="ttl"><i class="fa-solid fa-list-check text-primary"></i>Where signatures appear</h6>${SIG_USES.map(u => { const sl = d.slots[u[0]] || {}; return `<div class="d-flex align-items-center gap-3 py-2 border-bottom"><i class="fa-solid ${u[2]} fa-fw text-muted"></i><div class="flex-fill"><div class="small fw-semibold">${u[1]}</div><div class="small-muted">${sl.url ? esc(sl.name || '') + (sl.title ? ' · ' + esc(sl.title) : '') : (sl.name ? esc(sl.name) + ' (name only)' : 'No signature')}</div></div>${sl.url ? `<img src="${esc(safeUrl(sl.url))}" style="height:28px;max-width:90px;object-fit:contain">` : ''}</div>`; }).join('')}
+      <div class="small-muted mt-3"><i class="fa-solid fa-circle-info me-1"></i>The ID card uses the letter signature if you don't pick one for it. Certificates without a signature image show the signatory's name in handwriting style. Signature images are never shown on the public website.</div></div></div></div>`;
+}
+function sigDialog(id) {
+  const x = id ? (S.sigs.list.find(s => s.id === id) || {}) : {};
+  S.sigPad = { mode: 'upload', src: null, img: x.url ? safeUrl(x.url) : '', changed: false, drawn: false, color: '#0f172a' };
+  modal(id ? 'Edit signature' : 'Add signature', `<div class="row g-3"><div class="col-md-6"><label class="form-label">Name of signatory</label><input class="form-control" id="sgName" value="${esc(x.name || '')}" placeholder="e.g. Fanen Iorwuese" maxlength="120"></div><div class="col-md-6"><label class="form-label">Title</label><input class="form-control" id="sgTitle" value="${esc(x.title || '')}" placeholder="e.g. Director" maxlength="120"></div>
+    <div class="col-12"><ul class="nav nav-pills gap-1 mb-2"><li class="nav-item"><a class="nav-link active" id="sgTabU" onclick="sigMode('upload')"><i class="fa-solid fa-upload me-1"></i>Upload image</a></li><li class="nav-item"><a class="nav-link" id="sgTabD" onclick="sigMode('draw')"><i class="fa-solid fa-pen-nib me-1"></i>Draw</a></li></ul>
+      <div id="sgUp"><input class="form-control" type="file" accept="image/png,image/jpeg,image/webp" onchange="sigLoadFile(this)"><div class="form-text">Sign on white paper with a dark pen, take a clear photo or scan, and upload it. We remove the paper background and crop it for you.</div>
+        <div class="d-flex flex-wrap gap-3 mt-2"><div class="form-check"><input class="form-check-input" type="checkbox" id="sgClean" checked onchange="sigProcess()"><label class="form-check-label small" for="sgClean">Remove background</label></div><div class="d-flex align-items-center gap-2 small">Strength <input type="range" min="120" max="235" value="190" id="sgThr" oninput="sigProcess()"></div><div class="form-check"><input class="form-check-input" type="checkbox" id="sgInk" onchange="sigProcess()"><label class="form-check-label small" for="sgInk">Make ink dark blue</label></div></div></div>
+      <div id="sgDr" class="d-none"><canvas id="sgCanvas" class="sig-pad" width="900" height="300"></canvas><div class="d-flex flex-wrap align-items-center gap-2 mt-2"><button type="button" class="btn btn-sm btn-light" onclick="sigClear()"><i class="fa-solid fa-eraser me-1"></i>Clear</button><span class="small-muted ms-2">Ink:</span>${['#0f172a', '#1e3a8a'].map(c => `<button type="button" class="btn btn-sm sig-ink" style="background:${c}" onclick="S.sigPad.color='${c}'" title="${c === '#0f172a' ? 'Black' : 'Blue'}"></button>`).join('')}<span class="small-muted ms-auto">Sign with your mouse, finger or stylus.</span></div></div></div>
+    <div class="col-12"><label class="form-label">Preview</label><div class="sig-prev" id="sgPrev">${S.sigPad.img ? `<img src="${esc(S.sigPad.img)}">` : '<span class="small-muted">Your signature will appear here</span>'}</div></div>
+    <div class="col-12"><label class="form-label">Use this signature on</label><div class="row g-2">${SIG_USES.map(u => `<div class="col-md-6"><div class="form-check"><input class="form-check-input sg-use" type="checkbox" value="${u[0]}" id="sgu_${u[0]}" ${(x.uses || []).indexOf(u[0]) >= 0 ? 'checked' : ''}><label class="form-check-label" for="sgu_${u[0]}"><i class="fa-solid ${u[2]} me-1 text-muted"></i>${u[1]}</label></div></div>`).join('')}</div><div class="form-text">Choosing a document here replaces the signature it uses now.</div></div></div>`,
+    `<button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-grad" onclick="sigSave(this,'${esc(id || '')}')">Save signature</button>`, 'lg');
+  sigInitPad();
+}
+function sigMode(m) {
+  S.sigPad.mode = m;
+  $('#sgTabU').classList.toggle('active', m === 'upload'); $('#sgTabD').classList.toggle('active', m === 'draw');
+  $('#sgUp').classList.toggle('d-none', m !== 'upload'); $('#sgDr').classList.toggle('d-none', m !== 'draw');
+}
+function sigLoadFile(inp) {
+  const f = inp.files && inp.files[0]; if (!f) return;
+  if (f.size > 12 * 1024 * 1024) return toast('That image is too large.', 'danger');
+  const r = new FileReader();
+  r.onload = () => { const im = new Image(); im.onload = () => { S.sigPad.src = im; sigProcess(); }; im.onerror = () => toast('Could not open that image.', 'danger'); im.src = r.result; };
+  r.readAsDataURL(f);
+}
+// Removes the paper background, optionally recolours the ink, and crops to the signature.
+function sigCleanCanvas(src, clean, thr, ink) {
+  const maxW = 1200, sc = Math.min(1, maxW / src.width), w = Math.max(1, Math.round(src.width * sc)), h = Math.max(1, Math.round(src.height * sc));
+  const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d'); g.drawImage(src, 0, 0, w, h);
+  const im = g.getImageData(0, 0, w, h), px = im.data;
+  let x0 = w, y0 = h, x1 = -1, y1 = -1;
+  for (let i = 0; i < px.length; i += 4) {
+    const lum = 0.299 * px[i] + 0.587 * px[i + 1] + 0.114 * px[i + 2];
+    if (clean) {
+      if (lum >= thr) px[i + 3] = 0;
+      else { const a = Math.min(255, Math.round((thr - lum) / Math.max(1, thr - 40) * 255 * 1.4)); px[i + 3] = Math.min(px[i + 3], a); if (ink) { px[i] = 30; px[i + 1] = 58; px[i + 2] = 138; } }
+    }
+    if (px[i + 3] > 24) { const p = i / 4, x = p % w, y = (p - x) / w; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; }
+  }
+  g.putImageData(im, 0, 0);
+  if (x1 < 0) return null;
+  const pad = 10, cw = Math.min(w, x1 - x0 + 1 + pad * 2), ch = Math.min(h, y1 - y0 + 1 + pad * 2), out = document.createElement('canvas');
+  out.width = cw; out.height = ch; out.getContext('2d').drawImage(c, Math.max(0, x0 - pad), Math.max(0, y0 - pad), cw, ch, 0, 0, cw, ch);
+  return out;
+}
+function sigShow(url) { S.sigPad.img = url; S.sigPad.changed = true; $('#sgPrev').innerHTML = url ? `<img src="${url}">` : '<span class="small-muted">Your signature will appear here</span>'; }
+function sigProcess() {
+  if (!S.sigPad.src) return;
+  const out = sigCleanCanvas(S.sigPad.src, $('#sgClean').checked, Number($('#sgThr').value), $('#sgInk').checked);
+  if (!out) return toast('No signature found in the image. Try a lower strength.', 'warning');
+  sigShow(out.toDataURL('image/png'));
+}
+function sigInitPad() {
+  const cv = $('#sgCanvas'); if (!cv) return;
+  const g = cv.getContext('2d'); g.lineCap = 'round'; g.lineJoin = 'round';
+  let down = false, last = null;
+  const pos = e => { const r = cv.getBoundingClientRect(); return { x: (e.clientX - r.left) * cv.width / r.width, y: (e.clientY - r.top) * cv.height / r.height, p: e.pressure || 0.5 }; };
+  cv.onpointerdown = e => { e.preventDefault(); down = true; last = pos(e); cv.setPointerCapture(e.pointerId); };
+  cv.onpointermove = e => {
+    if (!down) return; const p = pos(e);
+    g.strokeStyle = S.sigPad.color; g.lineWidth = 3 + p.p * 4;
+    g.beginPath(); g.moveTo(last.x, last.y); g.quadraticCurveTo(last.x, last.y, (last.x + p.x) / 2, (last.y + p.y) / 2); g.lineTo(p.x, p.y); g.stroke();
+    last = p; S.sigPad.drawn = true;
+  };
+  const end = () => { if (!down) return; down = false; if (S.sigPad.drawn) { const out = sigCleanCanvas(cv, false, 0, false); if (out) sigShow(out.toDataURL('image/png')); } };
+  cv.onpointerup = end; cv.onpointerleave = end; cv.onpointercancel = end;
+}
+function sigClear() { const cv = $('#sgCanvas'); cv.getContext('2d').clearRect(0, 0, cv.width, cv.height); S.sigPad.drawn = false; sigShow(''); S.sigPad.changed = false; }
+async function sigSave(btn, id) {
+  const name = $('#sgName').value.trim(); if (!name) return toast('Enter the signatory name.', 'warning');
+  if (!S.sigPad.img) return toast('Upload or draw the signature first.', 'warning');
+  const p = { id: id || '', name, title: $('#sgTitle').value.trim(), uses: $$('.sg-use').filter(c => c.checked).map(c => c.value) };
+  if (S.sigPad.changed && String(S.sigPad.img).indexOf('data:image') === 0) p.file = { name: 'signature.png', mime: 'image/png', b64: S.sigPad.img.split(',')[1] };
+  await busy(btn, async () => {
+    const r = await call('signatureSave', p); S.sigs = r; S.tplImgs = null; S.imgCache = {};
+    closeModal(); toast('Signature saved. ✍️'); drawSignatures(); try { S.team = await call('teamList'); } catch (e) {}
+  });
+}
+async function sigDelete(id) {
+  const x = S.sigs.list.find(s => s.id === id) || {};
+  if (!await confirmBox('Delete the signature of ' + x.name + '?' + (x.uses && x.uses.length ? ' It will be removed from the documents that use it.' : ''), 'Delete', true)) return;
+  try { S.sigs = await call('signatureDelete', { id }); S.tplImgs = null; toast('Deleted.'); drawSignatures(); } catch (e) { toast(e.message, 'danger'); }
 }
 // ───────────── HELPDESK
 const TK_COLORS = { 'Open': 'bs-primary', 'In progress': 'bs-purple', 'Waiting on you': 'bs-warning', 'Resolved': 'bs-success', 'Closed': 'bs-secondary' };
