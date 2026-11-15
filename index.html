@@ -453,7 +453,7 @@ img,video,canvas{max-width:100%}
 .q-opt{display:flex;align-items:center;gap:.7rem;text-align:left;border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:.6rem .8rem;width:100%}.q-opt.on{border-color:#7c3aed;background:#f5f3ff}
 .q-mark{width:28px;height:28px;border-radius:8px;background:#eef2ff;color:#4338ca;display:grid;place-items:center;font-weight:800;flex-shrink:0;font-size:.85rem}.q-opt.on .q-mark{background:var(--grad);color:#fff}
 .q-right{border-left:4px solid #16a34a}.q-wrong{border-left:4px solid #ef4444}
-.score-ring{--p:0;width:130px;height:130px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:conic-gradient(#16a34a calc(var(--p)*1%),#e2e8f0 0)}.score-ring.fail{background:conic-gradient(#f59e0b calc(var(--p)*1%),#e2e8f0 0)}.score-ring span{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.7rem;font-weight:800}
+.score-ring{--p:0;width:130px;height:130px;border-radius:50%;margin:0 auto;display:grid;place-items:center;background:conic-gradient(#16a34a calc(var(--blue)*1%),#e2e8f0 0)}.score-ring.fail{background:conic-gradient(#f59e0b calc(var(--blue)*1%),#e2e8f0 0)}.score-ring span{width:104px;height:104px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:1.7rem;font-weight:800}
 .q-edit .q-num{width:30px;height:30px;border-radius:9px;background:var(--grad);color:#fff;display:grid;place-items:center;font-weight:800;flex-shrink:0}
 .q-correct{border:0;background:transparent;font-size:1.25rem;color:#cbd5e1;padding:0 .2rem}.q-correct.on{color:#16a34a}
 .link-card .kit-qr{width:150px;height:150px}
@@ -497,6 +497,42 @@ img,video,canvas{max-width:100%}
 .fr-tbl td,.fr-tbl th{vertical-align:middle;padding:.6rem .75rem}.fr-bar{position:sticky;top:70px;z-index:5;border-color:#c4b5fd;background:#faf5ff}
 .fr-ans{padding:.45rem 0;border-bottom:1px solid #f1f5f9}
 @media (max-width:575.98px){.fm-q{padding:.9rem 1rem}.fm-head{padding:1.1rem 1rem}}
+
+.onb-steps{display:flex;align-items:center;justify-content:center;gap:8px;margin:0 auto 18px;max-width:640px;flex-wrap:wrap}
+.onb-st{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.85rem;color:#94a3b8}
+.onb-st span{width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#64748b;font-size:.8rem}
+.onb-st.on{color:var(--blue)}.onb-st.on span{background:var(--blue);color:#fff}.onb-st.done{color:#16a34a}.onb-st.done span{background:#16a34a;color:#fff}
+.onb-ln{width:36px;height:2px;background:#e2e8f0}
+.tb-ph{width:36px;height:36px;border-radius:50%;object-fit:cover}
+.mode-sw{color:#a7f3d0!important}
+.letter-box{max-height:640px;overflow:auto;border:1px solid var(--line,#e2e8f0);border-radius:12px;background:#f8fafc;padding:10px}
+.letter-box .dz-fit{box-shadow:0 4px 18px rgba(15,23,42,.12)}
+tr.cur{cursor:pointer}
+.earn-bars{display:flex;align-items:flex-end;gap:12px;height:180px;padding-top:10px}
+.earn-bars .eb{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.earn-bars .eb-b{width:100%;max-width:46px;border-radius:8px 8px 3px 3px;background:linear-gradient(180deg,var(--blue),#a5b4fc)}
+.earn-bars .eb-v{font-size:.68rem;color:#64748b;margin-bottom:4px;white-space:nowrap}.earn-bars .eb-l{font-size:.75rem;color:#64748b;margin-top:6px}
+.tk-thread{display:flex;flex-direction:column;gap:12px}
+.tk-msg{border:1px solid var(--line,#e2e8f0);border-radius:14px;padding:12px 14px;background:#fff}
+.tk-msg.staff{background:#eef2ff;border-color:#c7d2fe}.tk-msg.internal{background:#fffbeb;border-color:#fde68a}
+.dm{display:flex;height:calc(100vh - 150px);min-height:460px;background:#fff;border-radius:18px;border:1px solid var(--line,#e2e8f0);overflow:hidden}
+.dm-list{width:320px;border-right:1px solid var(--line,#e2e8f0);display:flex;flex-direction:column;flex-shrink:0}
+#dmThreads{overflow:auto;flex:1}
+.dm-th{display:flex;gap:10px;align-items:center;padding:12px 14px;border-bottom:1px solid #f1f5f9;cursor:pointer;color:inherit;text-decoration:none}
+.dm-th:hover{background:#f8fafc}.dm-th.on{background:#eef2ff}.dm-th.unread b{color:var(--blue)}
+.dm-n{background:var(--blue);color:#fff;border-radius:20px;font-size:.7rem;padding:1px 7px;font-weight:700}
+.min-w-0{min-width:0}
+.dm-pane{flex:1;display:flex;flex-direction:column;min-width:0;background:#f8fafc}
+.dm-empty{margin:auto;padding:20px}
+.dm-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:#fff;border-bottom:1px solid var(--line,#e2e8f0)}
+.dm-msgs{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:6px}
+.dm-day{align-self:center;font-size:.72rem;color:#64748b;background:#e2e8f0;border-radius:20px;padding:2px 10px;margin:8px 0}
+.dm-b{max-width:76%;align-self:flex-start;background:#fff;border:1px solid #e2e8f0;border-radius:16px 16px 16px 4px;padding:8px 12px}
+.dm-b.me{align-self:flex-end;background:var(--grad);color:#fff;border-color:transparent;border-radius:16px 16px 4px 16px}
+.dm-t{white-space:pre-wrap;word-wrap:break-word;font-size:.92rem}.dm-meta{font-size:.68rem;opacity:.7;text-align:right;margin-top:2px}
+.dm-comp{display:flex;gap:8px;padding:10px;background:#fff;border-top:1px solid var(--line,#e2e8f0);align-items:flex-end}
+.dm-comp textarea{resize:none;border-radius:14px}
+@media (max-width:768px){.dm{height:calc(100vh - 190px)}.dm-list{width:100%}.dm .dm-pane{display:none}.dm.has-open .dm-list{display:none}.dm.has-open .dm-pane{display:flex}}
 </style>
 </head>
 <body>
@@ -550,7 +586,7 @@ const BACKEND_URL = 'https://script.google.com/macros/s/AKfycbxBUKy77Ka_Cf29nbbA
 
 const IN_GAS = !!(window.google && google.script && google.script.run);
 // Clean, multi-page addresses: /enrolments, /class/CLS-1?t=…, /course/PRG-1 (old ?page= links keep working)
-const PUB_PAGES = { 'class': 'c', join: 'p', form: 'f', course: 'id', cert: 'code', payment: '', 'verify-email': '', reset: '', r: '', unsub: '' };
+const PUB_PAGES = { staff: 'code', 'class': 'c', join: 'p', form: 'f', course: 'id', cert: 'code', payment: '', 'verify-email': '', reset: '', r: '', unsub: '' };
 const LANDING_SECS = { courses: 'programmes', programmes: 'programmes', tutorials: 'tutorials', about: 'about', faq: 'faq', contact: 'contact', classes: 'upcoming', testimonials: 'testimonials', categories: 'categories', how: 'how' };
 function pathParams(path) {
   let segs = [];
@@ -669,8 +705,8 @@ function callHttp(action, payload) {
     catch (e) { throw new Error('The backend returned an unexpected response. Check BACKEND_URL and that the web app is deployed with access for "Anyone".'); }
   });
 }
-const READS = new Set(['designAssets', 'publicData', 'me', 'programmeDetails', 'studentDashboard', 'myLearning', 'programmeContent', 'myMaterials', 'myClasses', 'myRecordings', 'myAssignments', 'myCertificates', 'myHistory', 'myPayments', 'myAnnouncements', 'myNotifications', 'aiStatus', 'adminStats', 'adminLookups', 'adminList', 'getSettings', 'aiConfig', 'flyerList', 'listStaff', 'couponList', 'partnerList', 'myQuizzes', 'quizList', 'emailList', 'formList']);
-const NO_DIRTY = new Set(['batch', 'validateCoupon', 'getMaterialFile', 'getVideo', 'getAssignmentFile', 'getCertificateData', 'getStaffFile', 'getTransferProof', 'transferInfo', 'aiTutor', 'aiGenerate', 'aiTestModel', 'imageData', 'verifyCertificate', 'certCandidates', 'formPublic', 'formResponses', 'formFile', 'emailAudience', 'emailGet', 'emailReport', 'emailInsights', 'trackClick', 'classHub', 'classLinks', 'classFeedback', 'quizResults', 'quizStart', 'markNotificationsRead', 'joinClass', 'login', 'register', 'logout', 'forgotPassword']);
+const READS = new Set(['myEarnings', 'instructorDash', 'designAssets', 'publicData', 'me', 'programmeDetails', 'studentDashboard', 'myLearning', 'programmeContent', 'myMaterials', 'myClasses', 'myRecordings', 'myAssignments', 'myCertificates', 'myHistory', 'myPayments', 'myAnnouncements', 'myNotifications', 'aiStatus', 'adminStats', 'adminLookups', 'adminList', 'getSettings', 'aiConfig', 'flyerList', 'listStaff', 'couponList', 'partnerList', 'myQuizzes', 'quizList', 'emailList', 'formList']);
+const NO_DIRTY = new Set(['teamList', 'staffDocs', 'myStaffProfile', 'staffVerify', 'staffEarnings', 'ticketList', 'ticketGet', 'msgThreads', 'msgOpen', 'msgContacts', 'msgUnread', 'switchMode', 'batch', 'validateCoupon', 'getMaterialFile', 'getVideo', 'getAssignmentFile', 'getCertificateData', 'getStaffFile', 'getTransferProof', 'transferInfo', 'aiTutor', 'aiGenerate', 'aiTestModel', 'imageData', 'verifyCertificate', 'certCandidates', 'formPublic', 'formResponses', 'formFile', 'emailAudience', 'emailGet', 'emailReport', 'emailInsights', 'trackClick', 'classHub', 'classLinks', 'classFeedback', 'quizResults', 'quizStart', 'markNotificationsRead', 'joinClass', 'login', 'register', 'logout', 'forgotPassword']);
 const RC = { mem: {}, at: {}, uid: '', dirty: 0, pending: {} };
 function rcKey(a, p) { return a + '|' + JSON.stringify(p || {}); }
 function saveUser() { try { if (S.user) store.set('bpa_user', JSON.stringify(S.user)); } catch (e) {} }
@@ -763,6 +799,7 @@ function call(action, payload) {
       return r.data;
     }
     if (r && r.code === 'AUTH' && S.user) forceLogout(r.error);
+    if (r && r.code === 'CHANGE_PASSWORD' && S.user && S.view !== 'forcepw') { S.user.mustChange = true; saveUser(); renderForcePw(); }
     if (r && r.error === 'Unknown action.') throw new Error('This feature needs the latest Code.gs. In Apps Script: paste the new Code.gs, then Deploy → Manage deployments → Edit (pencil) → Version: New version → Deploy. ("' + action + '" is missing on the server.)');
     throw new Error((r && r.error) || 'Something went wrong. Please try again.');
   });
@@ -1350,10 +1387,13 @@ const STUDENT_MENU = [
   ['classes', 'My Classes', 'fa-video'], ['recordings', 'Recorded Classes', 'fa-circle-play'], ['assignments', 'Assignments', 'fa-file-pen'], ['quizzes', 'Quizzes', 'fa-circle-question'], ['tutor', 'AI Study Assistant', 'fa-wand-magic-sparkles'],
   ['Progress'], ['certificates', 'Certificates', 'fa-award'], ['history', 'Learning History', 'fa-clock-rotate-left'], ['payments', 'Payments', 'fa-receipt'],
   ['Career'], ['jobs', 'Job Connect', 'fa-briefcase'], ['community', 'Alumni Community', 'fa-people-group'], ['cv', 'CV Builder', 'fa-file-lines'],
+  ['Support'], ['messages', 'Messages', 'fa-comments'], ['helpdesk', 'Helpdesk', 'fa-headset'],
   ['More'], ['announcements', 'Announcements', 'fa-bullhorn'], ['catalog', 'Browse Programmes', 'fa-compass'], ['profile', 'My Profile', 'fa-user-gear']
 ];
 const ADMIN_MENU = [
-  ['Overview'], ['dashboard', 'Dashboard', 'fa-gauge-high', 1], ['students', 'Students', 'fa-user-graduate'],
+  ['Overview'], ['dashboard', 'Dashboard', 'fa-gauge-high', 1], ['students', 'Students', 'fa-user-graduate'], ['team', 'Team & Instructors', 'fa-id-badge'],
+  ['Communication'], ['messages', 'Messages', 'fa-comments', 1], ['helpdesk', 'Helpdesk', 'fa-headset', 1],
+  ['My work'], ['earnings', 'My Earnings', 'fa-wallet', 1, 'i'], ['mydocs', 'My Documents', 'fa-id-card', 1],
   ['Learning'], ['programmes', 'Programmes', 'fa-book', 1], ['categories', 'Course Categories', 'fa-layer-group'], ['tutorials', 'Academic Tutorials', 'fa-graduation-cap'],
   ['enrolments', 'Enrolments', 'fa-user-check'], ['payments', 'Payments', 'fa-credit-card'], ['coupons', 'Coupons & Promos', 'fa-ticket'], ['materials', 'Learning Materials', 'fa-folder-open', 1],
   ['classes', 'Live Classes', 'fa-video', 1], ['recordings', 'Class Recordings', 'fa-circle-play', 1], ['assignments', 'Assignments', 'fa-file-pen', 1], ['quizzes', 'Quizzes', 'fa-circle-question', 1], ['certificates', 'Certificates', 'fa-award'],
@@ -1368,6 +1408,8 @@ document.addEventListener('click', e => { if (!e.target.closest || !e.target.clo
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMenus(); });
 function goApp(sec, arg) {
   if (!S.user) return renderPublic();
+  if (S.user.mustChange) return renderForcePw();
+  if (needsOnboard()) return renderOnboard();
   const isStudent = S.user.role === 'STUDENT';
   const kind = isStudent ? 'student' : 'admin';
   if (S.view !== kind) buildShell(kind);
@@ -1376,23 +1418,23 @@ function goApp(sec, arg) {
 function buildShell(kind) {
   S.view = kind; applyBranding();
   const isAdmin = S.user.role === 'ADMIN';
-  const menu = (kind === 'student' ? STUDENT_MENU : ADMIN_MENU).filter(m => m.length === 1 || (kind === 'student' ? ((m[0] !== 'tutor' || (S.pub && S.pub.aiTutor)) && careerMenu(m[0]) && (canUse(m[0]) || !(S.user.access && S.user.access.showLocked === false))) : (isAdmin || m[3])));
+  const menu = (kind === 'student' ? STUDENT_MENU : ADMIN_MENU).filter(m => m.length === 1 || (kind === 'student' ? ((m[0] !== 'tutor' || (S.pub && S.pub.aiTutor)) && careerMenu(m[0]) && (canUse(m[0]) || !(S.user.access && S.user.access.showLocked === false))) : ((isAdmin || m[3]) && (m[4] !== 'i' || S.user.role === 'INSTRUCTOR'))));
   const items = menu.map((m, i) => m.length === 1 ? ((menu[i + 1] && menu[i + 1].length > 1) ? `<div class="sb-label">${m[0]}</div>` : '') : `<a class="nav-i${kind === 'student' && !canUse(m[0]) ? ' locked' : ''}" data-sec="${m[0]}" onclick="nav('${m[0]}')"><i class="fa-solid ${m[2]}"></i><span>${m[1]}</span>${kind === 'student' && !canUse(m[0]) ? '<i class="fa-solid fa-lock nav-lock" title="Locked"></i>' : ''}</a>`).join('');
   $('#app').innerHTML = `
   <div class="app">
     <aside class="sidebar" id="sidebar">
       <div class="sb-brand">${brandHtml(true)}<button class="sb-close" onclick="toggleSb(false)" aria-label="Close menu"><i class="fa-solid fa-xmark"></i></button></div>
-      ${kind === 'admin' ? `<div class="px-4 mb-1"><span class="badge-s bs-purple">${S.user.isSuper ? '<i class="fa-solid fa-crown me-1"></i>Platform Owner' : S.user.role === 'ADMIN' ? 'Administrator' : 'Instructor'}</span></div>` : ''}
+      ${kind === 'student' && S.user.canSwitch ? `<div class="px-4 mb-1"><span class="badge-s bs-success"><i class="fa-solid fa-book-open-reader me-1"></i>Learning mode</span></div>` : ''}${kind === 'admin' ? `<div class="px-4 mb-1"><span class="badge-s bs-purple">${S.user.isSuper ? '<i class="fa-solid fa-crown me-1"></i>Platform Owner' : S.user.role === 'ADMIN' ? 'Administrator' : 'Instructor'}</span></div>` : ''}
       <nav>${items}</nav>
-      <div class="sb-foot"><a class="nav-i" onclick="renderPublic()"><i class="fa-solid fa-globe"></i><span>View website</span></a><a class="nav-i" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></a></div>
+      <div class="sb-foot">${modeSwitchHtml(kind)}<a class="nav-i" onclick="renderPublic()"><i class="fa-solid fa-globe"></i><span>View website</span></a><a class="nav-i" onclick="logout()"><i class="fa-solid fa-right-from-bracket"></i><span>Log out</span></a></div>
     </aside>
     <div class="sb-backdrop" id="sbBack" onclick="toggleSb(false)"></div>
     <div class="main">
       <div class="topbar">
         <h4 id="pageTitle" class="flex-fill text-truncate"></h4>
-        <button class="icon-btn" onclick="openNotifications()" title="Notifications"><i class="fa-regular fa-bell"></i><span class="dot d-none" id="bellDot"></span></button>
-        <div class="dropdown um-wrap"><button type="button" class="btn p-0 d-flex align-items-center gap-2" onclick="toggleUserMenu(event)" aria-haspopup="true"><div class="avatar">${esc(initials(S.user.name))}</div><div class="text-start d-none d-md-block"><div class="fw-bold small lh-1">${esc(S.user.name)}</div><div class="small-muted">${esc(S.user.email)}</div></div><i class="fa-solid fa-chevron-down small text-muted d-none d-md-inline"></i></button>
-          <ul class="dropdown-menu um" id="userMenu" onclick="closeMenus()"><li><a class="dropdown-item" onclick="nav('profile')"><i class="fa-solid fa-user-gear me-2"></i>Profile</a></li><li><a class="dropdown-item" onclick="renderPublic()"><i class="fa-solid fa-globe me-2"></i>View website</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>Log out</a></li></ul></div>
+        <button class="icon-btn" onclick="nav('messages')" title="Messages"><i class="fa-regular fa-comments"></i><span class="dot d-none" id="msgDot"></span></button><button class="icon-btn" onclick="openNotifications()" title="Notifications"><i class="fa-regular fa-bell"></i><span class="dot d-none" id="bellDot"></span></button>
+        <div class="dropdown um-wrap"><button type="button" class="btn p-0 d-flex align-items-center gap-2" onclick="toggleUserMenu(event)" aria-haspopup="true">${S.user.staff && S.user.staff.photo ? staffPhoto(S.user.staff.photo, S.user.name, 36).replace('<img ', '<img class="tb-ph" ') : `<div class="avatar">${esc(initials(S.user.name))}</div>`}<div class="text-start d-none d-md-block"><div class="fw-bold small lh-1">${esc(S.user.name)}</div><div class="small-muted">${esc(S.user.email)}</div></div><i class="fa-solid fa-chevron-down small text-muted d-none d-md-inline"></i></button>
+          <ul class="dropdown-menu um" id="userMenu" onclick="closeMenus()"><li><a class="dropdown-item" onclick="nav('profile')"><i class="fa-solid fa-user-gear me-2"></i>Profile</a></li>${S.user.canSwitch ? `<li><a class="dropdown-item" onclick="switchMode('${kind === 'student' ? 'teach' : 'learn'}')"><i class="fa-solid ${kind === 'student' ? 'fa-chalkboard-user' : 'fa-book-open-reader'} me-2"></i>${kind === 'student' ? 'Switch to teaching' : 'Switch to learning'}</a></li>` : ''}${kind === 'admin' ? `<li><a class="dropdown-item" onclick="nav('mydocs')"><i class="fa-solid fa-id-card me-2"></i>My ID card & letter</a></li>` : ''}<li><a class="dropdown-item" onclick="nav('helpdesk')"><i class="fa-solid fa-headset me-2"></i>Helpdesk</a></li><li><a class="dropdown-item" onclick="renderPublic()"><i class="fa-solid fa-globe me-2"></i>View website</a></li><li><hr class="dropdown-divider"></li><li><a class="dropdown-item text-danger" onclick="logout()"><i class="fa-solid fa-right-from-bracket me-2"></i>Log out</a></li></ul></div>
       </div>
       <div class="content" id="main"></div>
     </div>
@@ -1408,11 +1450,11 @@ function bottomNav(kind) {
   const tabs = kind === 'student'
     ? [['overview', 'Home', 'fa-house'], ['learning', 'Learning', 'fa-book-open'], ['classes', 'Classes', 'fa-video'], (S.pub && S.pub.aiTutor && canUse('tutor')) ? ['tutor', 'AI Tutor', 'fa-wand-magic-sparkles'] : ['materials', 'Materials', 'fa-folder-open']]
     : isAdmin ? [['dashboard', 'Home', 'fa-house'], ['students', 'Students', 'fa-user-graduate'], ['programmes', 'Courses', 'fa-book'], ['payments', 'Payments', 'fa-credit-card']]
-    : [['dashboard', 'Home', 'fa-house'], ['classes', 'Classes', 'fa-video'], ['materials', 'Materials', 'fa-folder-open'], ['assignments', 'Tasks', 'fa-file-pen']];
+    : [['dashboard', 'Home', 'fa-house'], ['classes', 'Classes', 'fa-video'], ['messages', 'Messages', 'fa-comments'], ['assignments', 'Tasks', 'fa-file-pen']];
   return `<nav class="bnav" aria-label="Main">${tabs.map(t => `<a data-tab="${t[0]}" onclick="nav('${t[0]}')"><i class="fa-solid ${t[2]}"></i><span>${t[1]}</span></a>`).join('')}<a data-tab="more" onclick="toggleSb(true)"><i class="fa-solid fa-grip"></i><span>More</span></a></nav>`;
 }
 function toggleSb(open) { const sb = $('#sidebar'), bk = $('#sbBack'); if (sb) sb.classList.toggle('open', open); if (bk) bk.classList.toggle('show', open); }
-const TITLES = { access: 'Student Access', jobs: 'Job Connect', community: 'Community', cv: 'CV Builder', forms: 'Forms', emails: 'Email Marketing', classhub: 'Class', quizzes: 'Quizzes', coupons: 'Coupons & Promos', flyers: 'Flyer Studio', tutor: 'AI Study Assistant', ai: 'AI Models', overview: 'Dashboard', learning: 'My Learning', materials: 'My Learning Materials', classes: 'My Classes', recordings: 'Recorded Classes', assignments: 'Assignments', certificates: 'Certificates', history: 'Learning History', payments: 'Payments', announcements: 'Announcements', catalog: 'Browse Programmes', profile: 'My Profile', course: 'Course', dashboard: 'Dashboard', students: 'Students', programmes: 'Programmes', categories: 'Course Categories', tutorials: 'Academic Tutorials', enrolments: 'Enrolments', testimonials: 'Testimonials', website: 'Website Content', reports: 'Reports', settings: 'System Settings' };
+const TITLES = { team: 'Team & Instructors', messages: 'Messages', helpdesk: 'Helpdesk', earnings: 'My Earnings', mydocs: 'My Documents', access: 'Student Access', jobs: 'Job Connect', community: 'Community', cv: 'CV Builder', forms: 'Forms', emails: 'Email Marketing', classhub: 'Class', quizzes: 'Quizzes', coupons: 'Coupons & Promos', flyers: 'Flyer Studio', tutor: 'AI Study Assistant', ai: 'AI Models', overview: 'Dashboard', learning: 'My Learning', materials: 'My Learning Materials', classes: 'My Classes', recordings: 'Recorded Classes', assignments: 'Assignments', certificates: 'Certificates', history: 'Learning History', payments: 'Payments', announcements: 'Announcements', catalog: 'Browse Programmes', profile: 'My Profile', course: 'Course', dashboard: 'Dashboard', students: 'Students', programmes: 'Programmes', categories: 'Course Categories', tutorials: 'Academic Tutorials', enrolments: 'Enrolments', testimonials: 'Testimonials', website: 'Website Content', reports: 'Reports', settings: 'System Settings' };
 async function nav(sec, arg, silent) {
   const host = $('#main'); if (!host) return;
   if (silent && (!host.firstElementChild || S.sec !== sec)) return;
@@ -1449,7 +1491,7 @@ async function nav(sec, arg, silent) {
 async function quickAdd(sec, ent) { await nav(sec); if (S.sec === sec && S.lk) editRecord(ent); }
 function pageHead(title, sub, actions) { return `<div class="page-head"><div><h3>${title}</h3>${sub ? `<p>${sub}</p>` : ''}</div><div class="d-flex flex-wrap gap-2">${actions || ''}</div></div>`; }
 function statCard(icon, color, value, label) { return `<div class="stat"><div class="ic ic-${color}"><i class="fa-solid ${icon}"></i></div><div><div class="v">${value}</div><div class="k">${label}</div></div></div>`; }
-async function refreshBell() { try { const n = await rcall('myNotifications'); const u = n.filter(x => !x.read).length; const d = $('#bellDot'); if (d) { d.textContent = u > 9 ? '9+' : u; d.classList.toggle('d-none', !u); } S.notifs = n; } catch (e) {} }
+async function refreshBell() { try { const n = await rcall('myNotifications'); const u = n.filter(x => !x.read).length; const d = $('#bellDot'); if (d) { d.textContent = u > 9 ? '9+' : u; d.classList.toggle('d-none', !u); } S.notifs = n; } catch (e) {} refreshMsgDot(); }
 async function openNotifications() {
   modal('<i class="fa-regular fa-bell me-2"></i>Notifications', spin(), '', 'lg');
   try {
@@ -2288,11 +2330,6 @@ async function loadStaff() {
     $('#staffTbl').innerHTML = `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Name</th><th>Role</th><th>Status</th><th>Last login</th><th></th></tr></thead><tbody>${list.map(s => `<tr><td><div class="fw-semibold">${esc(s.name)}</div><div class="small-muted">${esc(s.email)}</div></td><td>${s.role === 'SUPERADMIN' ? '<span class="badge-s bs-purple"><i class="fa-solid fa-crown me-1"></i>Platform Owner</span>' : badge(s.role === 'ADMIN' ? 'Administrator' : 'Instructor')}</td><td>${badge(s.status)}</td><td class="small">${fdt(s.lastLogin)}</td><td>${s.userId !== S.user.userId ? `<button class="btn btn-sm btn-light" onclick="userStatus('${esc(s.userId)}','${s.status === 'Active' ? 'Suspended' : 'Active'}')">${s.status === 'Active' ? 'Suspend' : 'Activate'}</button>` : '<span class="small-muted">You</span>'}</td></tr>`).join('')}</tbody></table></div>`;
   } catch (e) { $('#staffTbl').innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
 }
-function staffDialog() {
-  modal('Add staff account', `<div class="row g-3"><div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" id="sfName"></div><div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" id="sfEmail"></div><div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" id="sfPhone"></div><div class="col-md-6"><label class="form-label">Role</label><select class="form-select" id="sfRole"><option value="INSTRUCTOR">Instructor — classes, materials, recordings, assignments</option><option value="ADMIN">Administrator — full access</option></select></div></div><div class="form-text mt-2">They will receive an email link to set their own password.</div>`,
-    `<button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-grad" onclick="saveStaff(this)">Create account</button>`, 'lg');
-}
-async function saveStaff(btn) { await busy(btn, async () => { const r = await call('createStaff', { fullName: $('#sfName').value, email: $('#sfEmail').value, phone: $('#sfPhone').value, role: $('#sfRole').value }); closeModal(); if (r.emailed) toast('Account created. A set-password email was sent.'); else modal('Share this setup link', `<p class="small">Email could not be sent. Share this one-time link (valid 72 hours) with the staff member:</p><input class="form-control" readonly value="${esc(r.setupLink)}">`, ''); loadStaff(); }); }
 
 
 const TUT_FIELDS = [
@@ -6795,6 +6832,588 @@ async function testMail(btn) {
     await loadMailCfg(1);
   });
 }
+// ───────────── TEAM: first login, staff profile, ID card, appointment letter, earnings
+function staffPhoto(url, name, size, ring) {
+  const s = size || 40, u = safeUrl(url);
+  return u ? `<img src="${esc(u)}" alt="" style="width:${s}px;height:${s}px;border-radius:50%;object-fit:cover;flex-shrink:0;${ring ? 'box-shadow:0 0 0 3px #fff,0 0 0 5px ' + ring : ''}">`
+    : `<div class="avatar" style="width:${s}px;height:${s}px;font-size:${Math.round(s * 0.38)}px;flex-shrink:0">${esc(initials(name))}</div>`;
+}
+function needsOnboard() { const u = S.user; return !!(u && u.realRole === 'INSTRUCTOR' && u.mode !== 'learn' && u.staff && !u.staff.profileComplete && !S.onbSkip); }
+function onbShell(step, inner) {
+  const steps = ['New password', 'Your profile', 'Staff ID card'];
+  return `<div style="min-height:100vh;background:var(--bg)" class="py-4 px-3"><div class="text-center mb-3">${brandHtml()}</div>
+    <div class="onb-steps">${steps.map((t, i) => `<div class="onb-st ${i < step ? 'done' : i === step ? 'on' : ''}"><span>${i < step ? '<i class="fa-solid fa-check"></i>' : i + 1}</span>${t}</div>`).join('<div class="onb-ln"></div>')}</div>${inner}</div>`;
+}
+function renderForcePw() {
+  S.view = 'forcepw';
+  $('#app').innerHTML = onbShell(0, `<div class="center-card"><div class="big-ic ic-purple"><i class="fa-solid fa-key"></i></div><h3 class="fw-bold">Choose your own password</h3>
+    <p class="text-muted">Welcome${S.user && S.user.name ? ', ' + esc(firstName(S.user.name)) : ''}! You signed in with a temporary password. Set a new one that only you know to continue.</p>
+    <form onsubmit="forcePwSave(event)" class="text-start"><div class="mb-3"><label class="form-label">Temporary password (from your email)</label><input class="form-control" type="password" name="current" required autocomplete="current-password"></div>
+    <div class="mb-3"><label class="form-label">New password</label><input class="form-control" type="password" name="password" required minlength="8" autocomplete="new-password"><div class="form-text">At least 8 characters, with letters and numbers.</div></div>
+    <div class="mb-3"><label class="form-label">Confirm new password</label><input class="form-control" type="password" name="password2" required autocomplete="new-password"></div>
+    <button class="btn btn-grad btn-lg w-100" type="submit">Save password and continue</button></form><button class="btn btn-link mt-2" onclick="logout()">Log out</button></div>`);
+}
+function firstName(n) { return String(n || '').trim().split(/\s+/)[0] || ''; }
+async function forcePwSave(ev) {
+  ev.preventDefault();
+  const d = Object.fromEntries(new FormData(ev.target).entries());
+  if (d.password !== d.password2) return toast('New passwords do not match.', 'danger');
+  await busy($('button[type=submit]', ev.target), async () => {
+    await call('changePassword', d);
+    S.user.mustChange = false;
+    try { Object.assign(S.user, await call('me')); } catch (e) {}
+    saveUser(); toast('Password saved. 🔐');
+    S.view = ''; goApp();
+  });
+}
+function renderOnboard() {
+  S.view = 'onboard';
+  $('#app').innerHTML = onbShell(1, `<div class="center-card" style="max-width:720px" id="onbCard">${spin()}</div>`);
+  call('myStaffProfile').then(p => { S.onbProfile = p; drawOnboard(p); }).catch(e => { $('#onbCard').innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; });
+}
+const NG_BANKS = ['Access Bank', 'Citibank', 'Ecobank', 'Fidelity Bank', 'First Bank', 'FCMB', 'Globus Bank', 'GTBank', 'Jaiz Bank', 'Keystone Bank', 'Kuda', 'Moniepoint', 'OPay', 'PalmPay', 'Polaris Bank', 'Providus Bank', 'Stanbic IBTC', 'Standard Chartered', 'Sterling Bank', 'Union Bank', 'UBA', 'Unity Bank', 'Wema Bank', 'Zenith Bank'];
+function staffProfileForm(p, intro) {
+  return `<form onsubmit="saveStaffProf(event)" class="text-start">${intro || ''}
+    <div class="d-flex flex-wrap align-items-center gap-3 mb-4"><div id="spPhotoPrev">${staffPhoto(p.photo, p.name, 96)}</div>
+      <div><label class="btn btn-soft mb-1"><i class="fa-solid fa-camera me-1"></i>${p.photo ? 'Change photo' : 'Upload your photo'}<input type="file" accept="image/png,image/jpeg,image/webp" id="spPhoto" hidden onchange="previewStaffPhoto(this)"></label>
+      <div class="form-text">A clear, front-facing passport-style photo. It goes on your staff ID card.</div></div></div>
+    <div class="row g-3">
+      <div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" name="fullName" value="${esc(p.name)}" required maxlength="120"></div>
+      <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" name="phone" value="${esc(p.phone)}" required maxlength="30"></div>
+      <div class="col-12"><label class="form-label">Specialisation</label><input class="form-control" name="specialisation" value="${esc(p.specialisation)}" maxlength="160" placeholder="e.g. Power BI, Excel, SQL"></div>
+      <div class="col-12"><label class="form-label">Short bio</label><textarea class="form-control" name="bio" rows="3" required maxlength="1200" placeholder="Your experience and what you teach. Learners see this.">${esc(p.bio)}</textarea></div>
+      <div class="col-12"><label class="form-label">Address</label><input class="form-control" name="address" value="${esc(p.address)}" maxlength="300"></div>
+      <div class="col-12"><div class="small fw-bold text-muted mt-2"><i class="fa-solid fa-building-columns me-1"></i>Payment details (for your earnings)</div></div>
+      <div class="col-md-4"><label class="form-label">Bank</label><input class="form-control" name="bankName" list="ngBanks" value="${esc(p.bankName)}" maxlength="80"><datalist id="ngBanks">${NG_BANKS.map(b => `<option value="${b}">`).join('')}</datalist></div>
+      <div class="col-md-4"><label class="form-label">Account number</label><input class="form-control" name="accountNumber" value="${esc(p.accountNumber)}" inputmode="numeric" maxlength="10" pattern="[0-9]{10}"></div>
+      <div class="col-md-4"><label class="form-label">Account name</label><input class="form-control" name="accountName" value="${esc(p.accountName)}" maxlength="120"></div>
+    </div><button class="btn btn-grad btn-lg w-100 mt-4" type="submit">Save my profile</button></form>`;
+}
+function drawOnboard(p) {
+  $('#onbCard').innerHTML = `<div class="big-ic ic-blue"><i class="fa-solid fa-id-card"></i></div><h3 class="fw-bold">Complete your profile</h3><p class="text-muted">Add your photo and details. We use them for your staff ID card and your profile on the academy.</p>` +
+    staffProfileForm(p) + `<button class="btn btn-link mt-2" onclick="S.onbSkip=true;S.view='';goApp()">I'll finish this later</button>`;
+}
+function shrinkPhoto(file) {
+  return new Promise((res, rej) => {
+    if (!file || String(file.type).indexOf('image') !== 0) return rej(new Error('Choose an image file.'));
+    const r = new FileReader();
+    r.onerror = () => rej(new Error('Could not read the photo.'));
+    r.onload = () => {
+      const im = new Image();
+      im.onerror = () => rej(new Error('Could not open the photo.'));
+      im.onload = () => {
+        const sz = Math.min(im.width, im.height), c = document.createElement('canvas'), out = Math.min(640, sz);
+        c.width = out; c.height = out;
+        c.getContext('2d').drawImage(im, (im.width - sz) / 2, Math.max(0, (im.height - sz) / 2 - sz * 0.08), sz, sz, 0, 0, out, out);
+        const url = c.toDataURL('image/jpeg', 0.88);
+        res({ name: 'photo.jpg', mime: 'image/jpeg', b64: url.split(',')[1], url: url });
+      };
+      im.src = r.result;
+    };
+    r.readAsDataURL(file);
+  });
+}
+async function previewStaffPhoto(inp) {
+  try { const ph = await shrinkPhoto(inp.files[0]); S.newPhoto = ph; $('#spPhotoPrev').innerHTML = `<img src="${ph.url}" style="width:96px;height:96px;border-radius:50%;object-fit:cover">`; }
+  catch (e) { toast(e.message, 'danger'); }
+}
+async function saveStaffProf(ev) {
+  ev.preventDefault();
+  const rec = Object.fromEntries(new FormData(ev.target).entries()), cur = S.onbProfile || {};
+  if (!S.newPhoto && !cur.photo) return toast('Please upload your photo.', 'warning');
+  await busy($('button[type=submit]', ev.target), async () => {
+    const r = await call('saveStaffProfile', { record: rec, photo: S.newPhoto ? { name: S.newPhoto.name, mime: S.newPhoto.mime, b64: S.newPhoto.b64 } : null });
+    if (S.newPhoto && r.profile.photo) { S.imgCache = S.imgCache || {}; S.imgCache[safeUrl(r.profile.photo)] = S.newPhoto.url; }
+    S.newPhoto = null; S.onbProfile = r.profile;
+    S.user.name = r.profile.name; S.user.phone = r.profile.phone;
+    S.user.staff = Object.assign(S.user.staff || {}, { photo: r.profile.photo, profileComplete: r.complete });
+    saveUser(); toast('Profile saved.');
+    if (S.view === 'onboard') onboardDone(); else { const av = $('.topbar .avatar, .topbar img.tb-ph'); if (av) av.outerHTML = staffPhoto(r.profile.photo, r.profile.name, 36).replace('<img ', '<img class="tb-ph" '); nav(S.sec, S.navArg, false); }
+  });
+}
+async function onboardDone() {
+  $('#app').innerHTML = onbShell(2, `<div class="center-card" style="max-width:760px"><div class="big-ic ic-green"><i class="fa-solid fa-circle-check"></i></div><h3 class="fw-bold">You're all set!</h3><p class="text-muted">Here is your staff ID card. You can download it any time from <b>My Documents</b>.</p><div id="onbId" class="my-3">${spin()}</div><button class="btn btn-grad btn-lg" onclick="S.view='';goApp()">Go to my dashboard <i class="fa-solid fa-arrow-right ms-1"></i></button></div>`);
+  try { const dc = await call('staffDocs'); S.myDocs = dc; $('#onbId').innerHTML = await idCardBlock(dc); fitDesigns($('#onbId')); } catch (e) { $('#onbId').innerHTML = ''; }
+}
+// ── Images embedded so downloads work
+async function imgData(u) {
+  const s = safeUrl(u); if (!s) return '';
+  S.imgCache = S.imgCache || {};
+  if (S.imgCache[s] === undefined) { try { S.imgCache[s] = (await call('imageData', { url: s })).data || ''; } catch (e) { S.imgCache[s] = ''; } }
+  return S.imgCache[s];
+}
+async function docImgs(dc) {
+  try { await loadLib('qr'); } catch (e) {}
+  const [photo, logo, sig] = await Promise.all([imgData(dc.staff.photo), loadLogoData(), imgData(dc.docs.signature)]);
+  const ok = x => String(x || '').indexOf('data:image') === 0 ? x : '';
+  return { photo: ok(photo), logo: ok(logo), sig: ok(sig), qr: qrData(dc.verifyUrl) };
+}
+function addYears(n) { const d = new Date(); d.setFullYear(d.getFullYear() + (Number(n) || 2)); return d; }
+function docMerge(t, dc) {
+  const st = dc.staff, d = dc.docs, title = st.title || (st.role === 'ADMIN' ? 'Administrator' : 'Instructor');
+  const map = { name: st.name, first_name: firstName(st.name), title: title, title_upper: title.toUpperCase(), academy: d.academy, start_date: longDate(st.startDate || new Date()), share_pct: String(st.sharePct || 0), terms: dc.letterTerms || '',
+    staff_no: st.staffNo, email: st.email, phone: d.phone, address: d.address, website: d.website, department: st.department || '', programmes: (dc.programmes || []).join(', ') || 'the programmes assigned to you', date: longDate(dc.letterIssued || new Date()) };
+  return String(t || '').replace(/\{\{\s*([a-z_]+)\s*\}\}/g, (m, k) => map[k] !== undefined ? map[k] : m);
+}
+const IDW = 640, IDH = 1010;
+function idCardHtml(dc, side, im) {
+  const d = dc.docs, st = dc.staff, c = d.idColor || '#1d4ed8', c2 = shade(c, -0.38), title = st.title || (st.role === 'ADMIN' ? 'Administrator' : 'Instructor'), F = FONT.sans;
+  const photo = im.photo ? `<img src="${im.photo}" style="width:100%;height:100%;object-fit:cover;display:block">` : `<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#e2e8f0;color:#64748b;font-size:96px;font-weight:800">${esc(initials(st.name))}</div>`;
+  const valid = addYears(d.idValidYears).toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
+  const wrap = inner => `<div style="width:${IDW}px;height:${IDH}px;position:relative;overflow:hidden;background:#fff;font-family:${F};color:#0f172a;border-radius:28px">${inner}</div>`;
+  if (side === 'back') {
+    return wrap(`<div style="height:120px;background:linear-gradient(135deg,${c},${c2});display:flex;align-items:center;gap:18px;padding:0 44px">${logoImg(im.logo, 64, '#fff', c)}<div style="color:#fff;font-weight:800;font-size:28px;line-height:1.15">${esc(d.academy)}</div></div>
+      <div style="padding:44px 50px 0">
+        <div style="font-size:18px;letter-spacing:4px;font-weight:800;color:${c}">IMPORTANT</div>
+        <div style="font-size:23px;line-height:1.55;margin-top:14px;color:#334155">${esc(docMerge(d.idBack, dc)).replace(/\n/g, '<br>')}</div>
+        <div style="margin-top:34px;font-size:21px;line-height:1.7;color:#334155">${d.address ? `<div><b>Address:</b> ${esc(d.address)}</div>` : ''}${d.phone ? `<div><b>Phone:</b> ${esc(d.phone)}</div>` : ''}${d.email ? `<div><b>Email:</b> ${esc(d.email)}</div>` : ''}<div><b>Web:</b> ${esc(String(d.website || '').replace(/^https?:\W+/, ''))}</div></div>
+      </div>
+      <div style="position:absolute;left:50px;right:50px;bottom:110px;display:flex;justify-content:center;align-items:flex-end">
+        <div style="text-align:center;min-width:280px">${im.sig ? `<img src="${im.sig}" style="height:70px;max-width:240px;object-fit:contain;display:block;margin:0 auto">` : '<div style="height:70px"></div>'}<div style="border-top:2px solid #0f172a;padding-top:6px;font-size:18px;font-weight:700">${esc(d.signatory || 'Authorised signatory')}</div><div style="font-size:16px;color:#64748b">${esc(d.signatoryTitle || '')}</div></div>
+      </div>
+      <div style="position:absolute;left:0;right:0;bottom:0;height:64px;background:${c};color:#fff;display:flex;align-items:center;justify-content:center;font-size:20px;letter-spacing:3px;font-weight:700">${esc(st.staffNo)}</div>`);
+  }
+  if (d.idTemplate === 'classic') {
+    return wrap(`<div style="position:absolute;left:0;top:0;bottom:0;width:86px;background:linear-gradient(180deg,${c},${c2})"></div>
+      <div style="position:absolute;left:0;top:0;bottom:0;width:86px;display:flex;align-items:center;justify-content:center"><div style="transform:rotate(-90deg);white-space:nowrap;color:#fff;font-weight:800;letter-spacing:12px;font-size:30px">STAFF ID</div></div>
+      <div style="margin-left:86px;padding:44px 44px 0">
+        <div style="display:flex;align-items:center;gap:16px">${logoImg(im.logo, 70, c, '#fff')}<div style="font-weight:800;font-size:27px;line-height:1.15;color:${c2}">${esc(d.academy)}</div></div>
+        <div style="width:300px;height:340px;border-radius:20px;overflow:hidden;margin:44px auto 0;border:6px solid ${c}">${photo}</div>
+        <div style="text-align:center;margin-top:30px"><div data-fit style="font-size:44px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden">${esc(st.name)}</div><div style="font-size:24px;font-weight:700;color:${c};text-transform:uppercase;letter-spacing:2px;margin-top:8px">${esc(title)}</div></div>
+        <div style="margin-top:34px;font-size:21px;line-height:1.9"><div><span style="color:#64748b;display:inline-block;width:150px">Staff No</span><b>${esc(st.staffNo)}</b></div>${st.department ? `<div><span style="color:#64748b;display:inline-block;width:150px">Department</span><b>${esc(st.department)}</b></div>` : ''}<div><span style="color:#64748b;display:inline-block;width:150px">Valid until</span><b>${valid}</b></div></div>
+      </div>
+      ${im.qr ? `<img src="${im.qr}" style="position:absolute;right:40px;bottom:40px;width:120px;height:120px">` : ''}`);
+  }
+  return wrap(`<div style="position:absolute;left:-10%;right:-10%;top:0;height:400px;background:linear-gradient(135deg,${c},${c2});border-radius:0 0 50% 50%/0 0 26% 26%"></div>
+    <div style="position:relative;text-align:center;padding-top:40px;color:#fff"><div style="display:flex;justify-content:center">${logoImg(im.logo, 74, '#fff', c)}</div><div style="font-weight:800;font-size:28px;margin-top:12px;padding:0 40px;line-height:1.15">${esc(d.academy)}</div><div style="font-size:16px;letter-spacing:6px;margin-top:8px;opacity:.85">STAFF IDENTITY CARD</div></div>
+    <div style="position:relative;width:290px;height:290px;border-radius:50%;overflow:hidden;margin:26px auto 0;border:10px solid #fff;box-shadow:0 10px 30px rgba(15,23,42,.25)">${photo}</div>
+    <div style="position:relative;text-align:center;margin-top:24px;padding:0 40px"><div data-fit style="font-size:46px;font-weight:800;line-height:1.1;white-space:nowrap;overflow:hidden">${esc(st.name)}</div><div style="display:inline-block;margin-top:12px;background:${rgba(c, 0.12)};color:${c};font-weight:800;font-size:23px;padding:8px 22px;border-radius:40px;text-transform:uppercase;letter-spacing:2px">${esc(title)}</div></div>
+    <div style="position:absolute;left:50px;right:50px;bottom:70px;display:flex;align-items:flex-end;justify-content:space-between">
+      <div style="font-size:20px;line-height:1.8"><div style="color:#64748b;font-size:16px">STAFF NO</div><div style="font-weight:800;font-size:24px;margin-top:-4px">${esc(st.staffNo)}</div>${st.department ? `<div style="color:#64748b;font-size:16px;margin-top:6px">DEPARTMENT</div><div style="font-weight:700;margin-top:-4px">${esc(st.department)}</div>` : ''}<div style="color:#64748b;font-size:16px;margin-top:6px">VALID UNTIL</div><div style="font-weight:700;margin-top:-4px">${valid}</div></div>
+      ${im.qr ? `<img src="${im.qr}" style="width:140px;height:140px">` : ''}</div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(90deg,${c},${c2})"></div>`);
+}
+async function idCardBlock(dc) {
+  const im = await docImgs(dc); S.docImgs = im;
+  return `<div class="d-flex flex-wrap gap-3 justify-content-center"><div style="width:230px">${fitBox(idCardHtml(dc, 'front', im), IDW, IDH)}<div class="small-muted text-center mt-1">Front</div></div><div style="width:230px">${fitBox(idCardHtml(dc, 'back', im), IDW, IDH)}<div class="small-muted text-center mt-1">Back</div></div></div>
+    <div class="d-flex flex-wrap gap-2 justify-content-center mt-3"><button class="btn btn-grad btn-sm" onclick="idCardPdf()"><i class="fa-solid fa-file-pdf me-1"></i>Download PDF (both sides)</button><button class="btn btn-light btn-sm" onclick="idCardPng('front')"><i class="fa-solid fa-image me-1"></i>Front PNG</button><button class="btn btn-light btn-sm" onclick="idCardPng('back')"><i class="fa-solid fa-image me-1"></i>Back PNG</button></div>`;
+}
+function curDocs() { return S.viewDocs || S.myDocs; }
+function idCardPng(side) { const dc = curDocs(); exportDesign(idCardHtml(dc, side, S.docImgs || {}), IDW, IDH, 'ID-card-' + dc.staff.name + '-' + side, 'png'); }
+async function idCardPdf() {
+  const dc = curDocs(); showLoader('Creating PDF…');
+  try {
+    await loadLib('pdf');
+    const a = await renderToCanvas(idCardHtml(dc, 'front', S.docImgs || {}), IDW, IDH, 1.6), b = await renderToCanvas(idCardHtml(dc, 'back', S.docImgs || {}), IDW, IDH, 1.6);
+    const doc = new window.jspdf.jsPDF({ orientation: 'portrait', unit: 'mm', format: [54, 85.6] });
+    doc.addImage(a.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 54, 85.6); doc.addPage([54, 85.6], 'portrait'); doc.addImage(b.toDataURL('image/jpeg', 0.95), 'JPEG', 0, 0, 54, 85.6);
+    downloadBlob(doc.output('blob'), ('ID-card-' + dc.staff.name).replace(/[^\w\- ]+/g, '').replace(/\s+/g, '-') + '.pdf'); toast('Download ready.');
+  } catch (e) { toast(e.message || 'Export failed.', 'danger'); } finally { hideLoader(); }
+}
+const LW = 794, LH = 1123;
+function letterHtml(dc, im) {
+  const d = dc.docs, st = dc.staff, c = d.idColor || '#1d4ed8', issued = dc.letterIssued || new Date();
+  const paras = docMerge(d.letter, dc).split(/\n\s*\n/).map(x => x.trim()).filter(Boolean).map(x => /^[A-Z0-9 ,&'()\-:.]{6,90}$/.test(x) && x === x.toUpperCase()
+    ? `<p style="font-weight:800;text-decoration:underline;margin:0 0 12px">${esc(x)}</p>` : `<p style="margin:0 0 12px">${esc(x).replace(/\n/g, '<br>')}</p>`).join('');
+  return `<div style="width:${LW}px;height:${LH}px;background:#fff;font-family:${FONT.sans};color:#1e293b;position:relative;overflow:hidden">
+    <div style="height:10px;background:linear-gradient(90deg,${c},${shade(c, -0.38)})"></div>
+    <div style="padding:34px 60px 0;display:flex;align-items:center;gap:16px">${logoImg(im.logo, 58, c, '#fff')}<div class="flex-fill"><div style="font-size:24px;font-weight:800;color:${shade(c, -0.3)}">${esc(d.academy)}</div><div style="font-size:11.5px;color:#64748b">${[d.address, d.phone, d.email].filter(Boolean).map(esc).join(' &nbsp;·&nbsp; ')}</div></div></div>
+    <div style="margin:18px 60px 0;border-top:2px solid ${c}"></div>
+    <div style="padding:18px 60px 0;font-size:13px;line-height:1.6;display:flex;justify-content:space-between"><div><div style="color:#64748b">Ref: ${esc(st.staffNo)}/APT/${toDate(issued) ? toDate(issued).getFullYear() : ''}</div><div style="margin-top:10px;font-weight:700">${esc(st.name)}</div><div>${esc(st.email)}</div></div><div style="text-align:right">${longDate(issued)}<div style="font-size:11px;color:#64748b;margin-top:10px;letter-spacing:1px">PRIVATE &amp; CONFIDENTIAL</div></div></div>
+    <div style="padding:22px 60px 0;font-size:13.4px;line-height:1.62;text-align:justify">${paras}</div>
+    <div style="padding:2px 60px 0;font-size:13.4px">${im.sig ? `<img src="${im.sig}" style="height:56px;max-width:220px;object-fit:contain;display:block">` : '<div style="height:44px"></div>'}<div style="font-weight:800">${esc(d.signatory || '')}</div><div style="color:#475569">${esc([d.signatoryTitle, d.academy].filter((x, i, a) => x && a.indexOf(x) === i).join(', '))}</div></div>
+    <div style="position:absolute;left:60px;right:60px;bottom:58px;border:1.5px dashed #94a3b8;border-radius:10px;padding:12px 16px;font-size:12.4px;line-height:1.7"><b>ACCEPTANCE.</b> I, ${esc(st.name)}, accept this appointment on the terms set out above.<div style="display:flex;gap:30px;margin-top:10px"><div style="flex:1">Signature: ____________________________</div><div>Date: ____________________</div></div></div>
+    <div style="position:absolute;left:0;right:0;bottom:0;height:34px;background:${rgba(c, 0.08)};color:#64748b;font-size:11px;display:flex;align-items:center;justify-content:center">${esc(String(d.website || '').replace(/^https?:\W+/, ''))} &nbsp;·&nbsp; Verify this staff member: scan the QR on the staff ID card</div></div>`;
+}
+function letterPdf() { const dc = curDocs(); exportDesign(letterHtml(dc, S.docImgs || {}), LW, LH, 'Appointment-letter-' + dc.staff.name, 'pdf'); }
+async function docsView(main, dc) {
+  const im = await docImgs(dc); S.docImgs = im;
+  const st = dc.staff, own = !S.viewDocs;
+  main.innerHTML = (own ? pageHead('My Documents', 'Your staff ID card and appointment letter.', `<button class="btn btn-light" onclick="nav('profile')"><i class="fa-solid fa-user-pen me-1"></i>Edit my profile</button>`) : '') + `
+    <div class="row g-4"><div class="col-xl-5"><div class="card-x h-100"><h6 class="ttl"><i class="fa-solid fa-id-badge text-primary"></i>Staff ID card</h6>
+      ${!st.photo ? `<div class="alert alert-warning small"><i class="fa-solid fa-camera me-1"></i>No photo yet. ${own ? `<a onclick="nav('profile')">Upload your photo</a> to complete your card.` : 'Ask them to upload one from their profile.'}</div>` : ''}
+      <div id="idBlk"></div>
+      <div class="small-muted text-center mt-3">Anyone can scan the QR code to confirm ${own ? 'you work' : 'this person works'} here.<br><a href="${esc(dc.verifyUrl)}" target="_blank" rel="noopener">${esc(dc.verifyUrl)}</a></div></div></div>
+    <div class="col-xl-7"><div class="card-x h-100"><div class="d-flex justify-content-between align-items-center mb-2"><h6 class="ttl mb-0"><i class="fa-solid fa-file-signature text-primary"></i>Appointment letter</h6>${dc.canSeeLetter ? `<button class="btn btn-grad btn-sm" onclick="letterPdf()"><i class="fa-solid fa-file-pdf me-1"></i>Download PDF</button>` : ''}</div>
+      ${dc.canSeeLetter ? `${!dc.letterIssued ? '<div class="alert alert-info small py-2">Preview: this letter has not been issued yet.</div>' : `<div class="small-muted mb-2">Issued ${fdate(dc.letterIssued)}</div>`}<div class="letter-box">${fitBox(letterHtml(dc, im), LW, LH)}</div>`
+        : empty('fa-envelope-open-text', 'Not issued yet', 'Your appointment letter will appear here once the academy issues it. You will get a notification.')}</div></div></div>`;
+  $('#idBlk').innerHTML = `<div class="d-flex gap-3 justify-content-center"><div style="width:calc(50% - 8px);max-width:230px">${fitBox(idCardHtml(dc, 'front', im), IDW, IDH)}</div><div style="width:calc(50% - 8px);max-width:230px">${fitBox(idCardHtml(dc, 'back', im), IDW, IDH)}</div></div>
+    <div class="d-flex flex-wrap gap-2 justify-content-center mt-3"><button class="btn btn-grad btn-sm" onclick="idCardPdf()"><i class="fa-solid fa-file-pdf me-1"></i>PDF (both sides)</button><button class="btn btn-light btn-sm" onclick="idCardPng('front')">Front PNG</button><button class="btn btn-light btn-sm" onclick="idCardPng('back')">Back PNG</button></div>`;
+  fitDesigns(main);
+}
+ADMIN_PAGES.mydocs = async function (main) { S.viewDocs = null; const dc = await call('staffDocs'); S.myDocs = dc; await docsView(main, dc); };
+// ── Staff profile page
+ADMIN_PAGES.profile = async function (main) {
+  const p = await call('myStaffProfile'); S.onbProfile = p; S.newPhoto = null;
+  main.innerHTML = pageHead('My Profile', 'Your details, photo and password.', `<button class="btn btn-light" onclick="nav('mydocs')"><i class="fa-solid fa-id-card me-1"></i>My ID card & letter</button>`) + `<div class="row g-4"><div class="col-lg-7"><div class="card-x">
+    ${!p.profileComplete ? '<div class="alert alert-warning small"><i class="fa-solid fa-circle-exclamation me-1"></i>Add your photo, phone and a short bio to complete your profile.</div>' : ''}${staffProfileForm(p)}</div></div>
+    <div class="col-lg-5"><div class="card-x mb-4"><dl class="kv mb-0"><dt>Email</dt><dd>${esc(p.email)}</dd><dt>Staff No</dt><dd>${esc(p.staffNo || '—')}</dd><dt>Role</dt><dd>${S.user.isSuper ? 'Platform Owner' : esc(p.title || (p.role === 'ADMIN' ? 'Administrator' : 'Instructor'))}</dd>${p.department ? `<dt>Department</dt><dd>${esc(p.department)}</dd>` : ''}<dt>Start date</dt><dd>${fdate(p.startDate)}</dd>${p.role === 'INSTRUCTOR' ? `<dt>Earning share</dt><dd>${p.sharePct}%</dd>` : ''}</dl><div class="form-text mt-2">To change your email, ask an administrator.</div></div>
+    <div class="card-x"><h6 class="ttl"><i class="fa-solid fa-key text-primary"></i>Change password</h6>
+      <form onsubmit="changePw(event)"><div class="mb-3"><label class="form-label">Current password</label><input class="form-control" type="password" name="current" required></div>
+      <div class="mb-3"><label class="form-label">New password</label><input class="form-control" type="password" name="password" required minlength="8"></div>
+      <div class="mb-3"><label class="form-label">Confirm new password</label><input class="form-control" type="password" name="password2" required></div><button class="btn btn-grad" type="submit">Update password</button></form></div></div></div>`;
+};
+// ── Earnings
+function earnBars(months) {
+  const keys = []; const d = new Date(); d.setDate(1);
+  for (let i = 5; i >= 0; i--) { const x = new Date(d.getFullYear(), d.getMonth() - i, 1); keys.push(x.getFullYear() + '-' + String(x.getMonth() + 1).padStart(2, '0')); }
+  const max = Math.max(1, ...keys.map(k => months[k] || 0));
+  return `<div class="earn-bars">${keys.map(k => `<div class="eb"><div class="eb-v">${months[k] ? money(months[k]) : ''}</div><div class="eb-b" style="height:${Math.max(3, Math.round((months[k] || 0) / max * 120))}px"></div><div class="eb-l">${new Date(k + '-01T00:00:00').toLocaleDateString('en-GB', { month: 'short' })}</div></div>`).join('')}</div>`;
+}
+function earningsHtml(e, admin) {
+  return `<div class="row g-3 mb-4"><div class="col-6 col-lg-3">${statCard('fa-calendar-day', 'blue', money(e.thisMonth), 'Earned this month')}</div><div class="col-6 col-lg-3">${statCard('fa-sack-dollar', 'purple', money(e.earned), 'Total earned')}</div>
+    <div class="col-6 col-lg-3">${statCard('fa-money-bill-transfer', 'green', money(e.paid), 'Paid out')}</div><div class="col-6 col-lg-3">${statCard('fa-wallet', 'amber', money(e.balance), 'Balance due')}</div></div>
+    <div class="row g-4 mb-4"><div class="col-lg-5"><div class="card-x h-100"><h6 class="ttl"><i class="fa-solid fa-percent text-primary"></i>${admin ? 'Programmes and share' : 'My programmes and share'}</h6>
+      ${e.programmes.length ? e.programmes.map(p => `<div class="d-flex justify-content-between align-items-center py-2 border-bottom gap-2"><div><div class="fw-semibold small">${esc(p.title)}</div><div class="small-muted">${p.learners} active learner${p.learners === 1 ? '' : 's'} · since ${fdate(p.since)}</div></div><span class="badge-s bs-purple fs-6">${p.pct}%</span></div>`).join('') : '<div class="small-muted">No programmes assigned yet.</div>'}
+      <div class="small-muted mt-3"><i class="fa-solid fa-circle-info me-1"></i>${admin ? 'They earn' : 'You earn'} the percentage shown on every successful programme payment made after the assignment date. Certificate fees are not included.</div></div></div>
+      <div class="col-lg-7"><div class="card-x h-100"><h6 class="ttl"><i class="fa-solid fa-chart-column text-primary"></i>Last 6 months</h6>${earnBars(e.months || {})}</div></div></div>
+    <div class="card-x mb-4"><div class="d-flex justify-content-between align-items-center mb-2"><h6 class="ttl mb-0"><i class="fa-solid fa-list text-primary"></i>Earnings by payment</h6>${e.lines.length ? `<button class="btn btn-light btn-sm" onclick="exportCSV('earnings',S.earn.lines,['date','reference','student','programme','amount','pct','earning'])"><i class="fa-solid fa-download me-1"></i>CSV</button>` : ''}</div>
+      ${e.lines.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Learner</th><th>Programme</th><th>Paid</th><th>Share</th><th>Earning</th></tr></thead><tbody>${e.lines.slice(0, 200).map(l => `<tr><td>${fdate(l.date)}</td><td>${esc(l.student)}</td><td>${esc(l.programme)}</td><td>${money(l.amount, l.currency)}</td><td>${l.pct}%</td><td class="fw-bold text-success">${money(l.earning, l.currency)}</td></tr>`).join('')}</tbody></table></div>` : empty('fa-coins', 'No earnings yet', 'Earnings appear here when learners pay for your programmes.')}</div>
+    <div class="card-x"><h6 class="ttl"><i class="fa-solid fa-money-bill-transfer text-primary"></i>Payouts</h6>
+      ${e.payouts.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Date</th><th>Amount</th><th>Period</th><th>Method</th><th>Reference</th><th>Note</th></tr></thead><tbody>${e.payouts.map(x => `<tr><td>${fdate(x.date)}</td><td class="fw-bold">${money(x.amount)}</td><td>${esc(x.period || '')}</td><td>${esc(x.method || '')}</td><td>${esc(x.reference || '')}</td><td class="small">${esc(x.note || '')}</td></tr>`).join('')}</tbody></table></div>` : '<div class="small-muted">No payouts recorded yet.</div>'}</div>`;
+}
+ADMIN_PAGES.earnings = async function (main) { const e = await rcall('myEarnings'); S.earn = e; main.innerHTML = pageHead('My Earnings', 'Your share of fees from the programmes you teach, and payouts received.') + earningsHtml(e, false); };
+// ── Instructor dashboard
+const _adminDash = ADMIN_PAGES.dashboard;
+ADMIN_PAGES.dashboard = async function (main, arg) {
+  if (S.user.role !== 'INSTRUCTOR') return _adminDash(main, arg);
+  const d = await rcall('instructorDash'), pr = d.profile || {};
+  main.innerHTML = `<div class="welcome mb-4"><div class="d-flex flex-wrap align-items-center gap-3">${staffPhoto(pr.photo, S.user.name, 72, 'rgba(255,255,255,.35)')}<div class="flex-fill"><div class="small" style="color:#c7d2fe">${new Date().toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}</div><h3 class="fw-bold my-1">Hello, ${esc(firstName(S.user.name))} 👋</h3><div style="color:#c7d2fe">${esc(pr.title || 'Instructor')}${pr.staffNo ? ' · ' + esc(pr.staffNo) : ''}</div></div>
+    <div class="d-flex gap-2 flex-wrap"><button class="btn btn-light fw-semibold" onclick="quickAdd('classes','Classes')"><i class="fa-solid fa-video me-1"></i>Schedule class</button><button class="btn btn-light fw-semibold" onclick="quickAdd('materials','Materials')"><i class="fa-solid fa-upload me-1"></i>Add material</button><button class="btn btn-outline-light fw-semibold" onclick="switchMode('learn')"><i class="fa-solid fa-book-open-reader me-1"></i>Switch to learning</button></div></div></div>
+    ${pr && !pr.profileComplete ? `<div class="alert alert-warning d-flex flex-wrap align-items-center gap-2"><i class="fa-solid fa-id-card"></i><div class="flex-fill">Complete your profile with a photo to get your staff ID card.</div><button class="btn btn-sm btn-warning" onclick="nav('profile')">Complete profile</button></div>` : ''}
+    ${pr && pr.letterIssued ? `<div class="alert alert-info d-flex flex-wrap align-items-center gap-2 py-2"><i class="fa-solid fa-file-signature"></i><div class="flex-fill small">Your appointment letter is available.</div><button class="btn btn-sm btn-light" onclick="nav('mydocs')">View documents</button></div>` : ''}
+    <div class="row g-3 mb-4">
+      <div class="col-6 col-lg-2">${statCard('fa-book', 'purple', d.programmes.length, 'My programmes')}</div><div class="col-6 col-lg-2">${statCard('fa-user-graduate', 'blue', d.learners, 'Active learners')}</div>
+      <div class="col-6 col-lg-2"><a onclick="nav('assignments')" class="d-block text-reset text-decoration-none">${statCard('fa-file-pen', 'pink', d.toGrade, 'To grade')}</a></div><div class="col-6 col-lg-2"><a onclick="nav('messages')" class="d-block text-reset text-decoration-none">${statCard('fa-comments', 'cyan', d.unread, 'Unread messages')}</a></div>
+      <div class="col-6 col-lg-2"><a onclick="nav('helpdesk')" class="d-block text-reset text-decoration-none">${statCard('fa-headset', 'amber', d.tickets, 'Open tickets')}</a></div><div class="col-6 col-lg-2"><a onclick="nav('earnings')" class="d-block text-reset text-decoration-none">${statCard('fa-wallet', 'green', money(d.earnings.balance), 'Balance due')}</a></div></div>
+    <div class="row g-4"><div class="col-xl-7"><div class="card-x mb-4"><div class="d-flex justify-content-between align-items-center mb-2"><h6 class="ttl mb-0"><i class="fa-solid fa-video text-primary"></i>Upcoming classes</h6><a class="small fw-semibold" onclick="nav('classes')">All classes</a></div>
+      ${d.classes.length ? d.classes.map(c => `<div class="d-flex align-items-center gap-3 py-2 border-bottom"><div class="text-center" style="min-width:54px"><div class="fw-bold">${toDate(c.date) ? toDate(c.date).getDate() : ''}</div><div class="small-muted text-uppercase">${toDate(c.date) ? toDate(c.date).toLocaleDateString('en-GB', { month: 'short' }) : ''}</div></div><div class="flex-fill"><div class="fw-semibold small">${esc(c.title)}</div><div class="small-muted">${esc(c.programme)} · ${esc(c.start || '')}${c.end ? '–' + esc(c.end) : ''}</div></div>${c.link ? `<a class="btn btn-sm btn-soft" href="${esc(safeUrl(c.link))}" target="_blank" rel="noopener">Start</a>` : ''}</div>`).join('') : '<div class="small-muted">No upcoming classes.</div>'}</div>
+      <div class="card-x"><h6 class="ttl"><i class="fa-solid fa-book text-primary"></i>My programmes</h6>${d.programmes.length ? d.programmes.map(p => `<div class="d-flex justify-content-between py-2 border-bottom small"><div class="fw-semibold">${esc(p.title)}</div><div class="small-muted">${p.learners} learner${p.learners === 1 ? '' : 's'}</div></div>`).join('') : '<div class="small-muted">No programmes assigned yet. An administrator will assign them to you.</div>'}</div></div>
+    <div class="col-xl-5"><div class="card-x mb-4"><h6 class="ttl"><i class="fa-solid fa-wallet text-primary"></i>Earnings</h6><dl class="kv mb-2"><dt>This month</dt><dd>${money(d.earnings.thisMonth)}</dd><dt>Total earned</dt><dd>${money(d.earnings.earned)}</dd><dt>Balance due</dt><dd class="fw-bold">${money(d.earnings.balance)}</dd></dl><button class="btn btn-soft btn-sm" onclick="nav('earnings')">See details</button></div>
+      <div class="card-x"><h6 class="ttl"><i class="fa-solid fa-bolt text-primary"></i>Quick links</h6><div class="d-grid gap-2"><button class="btn btn-light text-start" onclick="nav('mydocs')"><i class="fa-solid fa-id-card me-2"></i>My ID card & appointment letter</button><button class="btn btn-light text-start" onclick="nav('messages')"><i class="fa-solid fa-comments me-2"></i>Messages</button><button class="btn btn-light text-start" onclick="nav('helpdesk')"><i class="fa-solid fa-headset me-2"></i>Helpdesk</button><button class="btn btn-light text-start" onclick="switchMode('learn')"><i class="fa-solid fa-book-open-reader me-2"></i>Switch to learning (take courses)</button></div></div></div></div>`;
+};
+// ── Learning ⇄ teaching
+async function switchMode(mode) {
+  showLoader(mode === 'learn' ? 'Switching to learning…' : 'Switching to teaching…');
+  try {
+    const r = await call('switchMode', { mode });
+    rcClear(); S.user = Object.assign({}, S.user, r.user); saveUser(); rcLoad();
+    S.view = ''; S.lk = null; S.urlReplace = true; goApp();
+    toast(mode === 'learn' ? 'You are now in learning mode. Switch back any time.' : 'Back to teaching. 👩🏽‍🏫');
+  } catch (e) { toast(e.message, 'danger'); } finally { hideLoader(); }
+}
+function modeSwitchHtml(kind) {
+  if (!S.user || !S.user.canSwitch) return '';
+  return kind === 'student' ? `<a class="nav-i mode-sw" onclick="switchMode('teach')"><i class="fa-solid fa-chalkboard-user"></i><span>Switch to teaching</span></a>` : `<a class="nav-i mode-sw" onclick="switchMode('learn')"><i class="fa-solid fa-book-open-reader"></i><span>Switch to learning</span></a>`;
+}
+// ── Public: verify a staff ID
+function renderStaffVerify(code) {
+  S.view = 'staffv';
+  $('#app').innerHTML = `<div style="min-height:100vh;background:var(--bg)" class="py-4 px-3"><div class="text-center"><a class="brand justify-content-center" onclick="renderPublic()">${brandHtml()}</a></div><div class="center-card" id="svc">${spin()}</div></div>`;
+  call('staffVerify', { code }).then(r => {
+    $('#svc').innerHTML = !r.found ? `<div class="big-ic ic-red"><i class="fa-solid fa-circle-xmark"></i></div><h3 class="fw-bold">Not recognised</h3><p class="text-muted">No staff member matches this card. It may be fake or mistyped.</p><button class="btn btn-link" onclick="renderPublic()">← Back to website</button>`
+      : `<div class="d-flex justify-content-center mb-3">${staffPhoto(r.photo, r.name, 120, r.active ? '#16a34a' : '#dc2626')}</div><div class="badge-s ${r.active ? 'bs-success' : 'bs-danger'} mb-2"><i class="fa-solid ${r.active ? 'fa-circle-check' : 'fa-circle-xmark'} me-1"></i>${r.active ? 'Verified staff member' : 'No longer active'}</div>
+        <h3 class="fw-bold mb-0">${esc(r.name)}</h3><div class="text-muted">${esc(r.title)}</div><dl class="kv text-start mt-3 mx-auto" style="max-width:320px"><dt>Staff No</dt><dd>${esc(r.staffNo)}</dd><dt>Organisation</dt><dd>${esc(r.academy)}</dd>${r.since ? `<dt>Since</dt><dd>${fdate(r.since)}</dd>` : ''}</dl><button class="btn btn-link mt-2" onclick="renderPublic()">← Back to website</button>`;
+  }).catch(e => { $('#svc').innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; });
+}
+// ── Admin: Team & Instructors
+ADMIN_PAGES.team = async function (main, arg) {
+  const t = await call('teamList'); S.team = t; await loadLookups();
+  const tab = arg === 'templates' ? 'templates' : 'staff', owed = t.staff.reduce((s, x) => s + Math.max(0, x.balance), 0);
+  main.innerHTML = pageHead('Team & Instructors', 'Create staff accounts, assign programmes and earning shares, issue appointment letters and ID cards, and record payouts.', `<button class="btn btn-grad" onclick="staffDialog()"><i class="fa-solid fa-user-plus me-1"></i>Add staff</button>`) +
+    `<ul class="nav nav-pills mb-3 gap-1"><li class="nav-item"><a class="nav-link ${tab === 'staff' ? 'active' : ''}" onclick="nav('team')"><i class="fa-solid fa-users me-1"></i>Staff</a></li><li class="nav-item"><a class="nav-link ${tab === 'templates' ? 'active' : ''}" onclick="nav('team','templates')"><i class="fa-solid fa-swatchbook me-1"></i>Letter & ID card templates</a></li></ul><div id="teamBody"></div>`;
+  if (tab === 'templates') return drawTeamTemplates();
+  $('#teamBody').innerHTML = `<div class="row g-3 mb-4"><div class="col-6 col-lg-3">${statCard('fa-users', 'blue', t.staff.length, 'Staff accounts')}</div><div class="col-6 col-lg-3">${statCard('fa-chalkboard-user', 'purple', t.staff.filter(x => x.role === 'INSTRUCTOR').length, 'Instructors')}</div><div class="col-6 col-lg-3">${statCard('fa-user-clock', 'amber', t.staff.filter(x => x.mustChange).length, 'Awaiting first login')}</div><div class="col-6 col-lg-3">${statCard('fa-wallet', 'green', money(owed), 'Earnings owed')}</div></div>
+    <div class="card-x"><div class="tbl-wrap"><table class="tbl"><thead><tr><th>Staff</th><th>Role</th><th>Programmes</th><th>Balance</th><th>Status</th><th></th></tr></thead><tbody>${t.staff.map(x => `<tr>
+      <td><div class="d-flex align-items-center gap-2">${staffPhoto(x.photo, x.name, 40)}<div><div class="fw-semibold">${esc(x.name)}</div><div class="small-muted">${esc(x.email)}</div><div class="small-muted">${esc(x.staffNo)}</div></div></div></td>
+      <td>${x.role === 'SUPERADMIN' ? '<span class="badge-s bs-purple"><i class="fa-solid fa-crown me-1"></i>Owner</span>' : badge(x.role === 'ADMIN' ? 'Administrator' : 'Instructor')}<div class="small-muted mt-1">${esc(x.title)}</div></td>
+      <td>${x.programmes.length ? x.programmes.map(p => `<span class="badge-s bs-primary me-1 mb-1">${esc(p.title)} · ${p.pct}%</span>`).join('') : '<span class="small-muted">—</span>'}</td>
+      <td>${x.role === 'INSTRUCTOR' || x.earned ? `<div class="fw-bold">${money(x.balance)}</div><div class="small-muted">of ${money(x.earned)}</div>` : '<span class="small-muted">—</span>'}</td>
+      <td>${badge(x.status)}${x.mustChange ? '<div class="small text-warning mt-1"><i class="fa-solid fa-user-clock me-1"></i>Not signed in yet</div>' : !x.profileComplete && x.role !== 'SUPERADMIN' ? '<div class="small-muted mt-1">Profile incomplete</div>' : ''}${x.letterIssued ? '<div class="small text-success mt-1"><i class="fa-solid fa-file-signature me-1"></i>Letter issued</div>' : ''}</td>
+      <td class="text-end"><button class="btn btn-sm btn-soft" onclick="staffManage('${esc(x.adminId)}')">Manage</button></td></tr>`).join('')}</tbody></table></div></div>`;
+};
+function teamRec(id) { return (S.team && S.team.staff || []).find(x => x.adminId === id) || {}; }
+function staffManage(id) {
+  const x = teamRec(id), owner = x.role === 'SUPERADMIN', act = (ic, t, d, fn, cls) => `<button class="list-group-item list-group-item-action d-flex gap-3 align-items-center ${cls || ''}" onclick="${fn}"><i class="fa-solid ${ic} fa-fw"></i><div><div class="fw-semibold">${t}</div><div class="small-muted">${d}</div></div></button>`;
+  modal(`<div class="d-flex align-items-center gap-2">${staffPhoto(x.photo, x.name, 34)}${esc(x.name)}</div>`, `<div class="list-group">
+    ${owner && !S.user.isSuper ? '' : act('fa-user-pen', 'Edit details', 'Name, email, phone, job title, role, earning %', `staffEdit('${id}')`)}
+    ${owner ? '' : act('fa-paper-plane', 'Send new login details', 'Emails a new temporary password to ' + esc(x.email), `staffResend('${id}')`)}
+    ${act('fa-book', 'Programmes & earning share', 'Assign the programmes they teach and the % they earn', `staffProgs('${id}')`)}
+    ${act('fa-file-signature', x.letterIssued ? 'Re-issue appointment letter' : 'Issue appointment letter', 'Add terms and send it to their account', `staffLetter('${id}')`)}
+    ${act('fa-id-badge', 'ID card & letter', 'Preview and download their documents', `staffDocsView('${id}')`)}
+    ${act('fa-wallet', 'Earnings & payouts', 'See what they earned and record a payout', `staffEarnView('${id}')`)}
+    ${owner || x.userId === S.user.userId ? '' : act(x.status === 'Suspended' ? 'fa-user-check' : 'fa-user-slash', x.status === 'Suspended' ? 'Reactivate account' : 'Suspend account', x.status === 'Suspended' ? 'Let them sign in again' : 'Blocks sign-in at once. Records are kept.', `staffSuspend('${id}')`, x.status === 'Suspended' ? '' : 'text-danger')}
+  </div>`, '', '');
+}
+function staffDialog() {
+  const pct = (S.team && S.team.defaultPct) || 40;
+  modal('Add staff account', `<div class="row g-3"><div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" id="sfName"></div><div class="col-md-6"><label class="form-label">Email</label><input class="form-control" type="email" id="sfEmail"></div>
+    <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" id="sfPhone"></div><div class="col-md-6"><label class="form-label">Role</label><select class="form-select" id="sfRole" onchange="$('#sfPctW').classList.toggle('d-none',this.value!=='INSTRUCTOR')"><option value="INSTRUCTOR">Instructor: teaching tools only</option><option value="ADMIN">Administrator: full access</option></select></div>
+    <div class="col-md-6"><label class="form-label">Job title</label><input class="form-control" id="sfTitle" placeholder="e.g. Lead Facilitator, Data Analytics"></div><div class="col-md-6"><label class="form-label">Department</label><input class="form-control" id="sfDept" placeholder="optional"></div>
+    <div class="col-md-6"><label class="form-label">Start date</label><input class="form-control" type="date" id="sfStart" value="${new Date().toISOString().slice(0, 10)}"></div><div class="col-md-6" id="sfPctW"><label class="form-label">Earning share (%)</label><input class="form-control" type="number" min="0" max="100" step="0.5" id="sfPct" value="${pct}"><div class="form-text">Default share of fees on the programmes they teach. You can set a different % per programme.</div></div>
+    <div class="col-12"><div class="alert alert-info small mb-0"><i class="fa-solid fa-envelope me-1"></i>We email them their login email and a temporary password. They must choose a new password and complete their profile (photo and details) when they first sign in.</div></div></div>`,
+    `<button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-grad" onclick="saveStaff(this)">Create account</button>`, 'lg');
+}
+function loginDetails(r, title) {
+  modal(title, `<p>${r.emailed ? `<span class="text-success"><i class="fa-solid fa-circle-check me-1"></i>Login details were emailed to <b>${esc(r.email)}</b>.</span>` : `<span class="text-warning"><i class="fa-solid fa-triangle-exclamation me-1"></i>The email could not be sent.</span> Share these details privately (for example on WhatsApp):`}</p>
+    <div class="p-3 rounded-3" style="background:var(--bg)" id="ldBox"><div>Sign in: <b>${esc(r.loginUrl)}</b></div><div>Email: <b>${esc(r.email)}</b></div><div>Temporary password: <b style="font-family:monospace;font-size:1.1rem">${esc(r.tempPassword)}</b></div></div>
+    <div class="small-muted mt-2">They will be asked to choose a new password on first sign-in. This password is shown only now.</div>`,
+    `<button class="btn btn-light" onclick="copyText($('#ldBox').innerText)"><i class="fa-regular fa-copy me-1"></i>Copy</button><button class="btn btn-grad" data-bs-dismiss="modal">Done</button>`);
+}
+async function saveStaff(btn) {
+  await busy(btn, async () => {
+    const r = await call('createStaff', { fullName: $('#sfName').value, email: $('#sfEmail').value, phone: $('#sfPhone').value, role: $('#sfRole').value, title: $('#sfTitle').value, department: $('#sfDept').value, startDate: $('#sfStart').value, sharePct: $('#sfPct').value });
+    closeModal(); setTimeout(() => loginDetails(r, 'Account created'), 350);
+    if (S.sec === 'team') nav('team'); else if ($('#staffTbl')) loadStaff();
+  });
+}
+function staffEdit(id) {
+  const x = teamRec(id), own = x.userId === S.user.userId, owner = x.role === 'SUPERADMIN';
+  modal('Edit ' + esc(x.name), `<div class="row g-3"><div class="col-md-6"><label class="form-label">Full name</label><input class="form-control" id="seName" value="${esc(x.name)}"></div><div class="col-md-6"><label class="form-label">Email (used to sign in)</label><input class="form-control" type="email" id="seEmail" value="${esc(x.email)}"><div class="form-text">Changing it signs them out. Send new login details afterwards.</div></div>
+    <div class="col-md-6"><label class="form-label">Phone</label><input class="form-control" id="sePhone" value="${esc(x.phone || '')}"></div>${owner || own ? '' : `<div class="col-md-6"><label class="form-label">Role</label><select class="form-select" id="seRole"><option value="INSTRUCTOR" ${x.role === 'INSTRUCTOR' ? 'selected' : ''}>Instructor</option><option value="ADMIN" ${x.role === 'ADMIN' ? 'selected' : ''}>Administrator</option></select></div>`}
+    <div class="col-md-6"><label class="form-label">Job title</label><input class="form-control" id="seTitle" value="${esc(x.title)}"></div><div class="col-md-6"><label class="form-label">Department</label><input class="form-control" id="seDept" value="${esc(x.department)}"></div>
+    <div class="col-md-6"><label class="form-label">Start date</label><input class="form-control" type="date" id="seStart" value="${esc(String(x.startDate || '').slice(0, 10))}"></div><div class="col-md-6"><label class="form-label">Default earning share (%)</label><input class="form-control" type="number" min="0" max="100" step="0.5" id="sePct" value="${x.sharePct}"></div></div>`,
+    `<button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-grad" onclick="staffEditSave(this,'${id}')">Save</button>`, 'lg');
+}
+async function staffEditSave(btn, id) {
+  await busy(btn, async () => {
+    const p = { adminId: id, fullName: $('#seName').value, email: $('#seEmail').value, phone: $('#sePhone').value, title: $('#seTitle').value, department: $('#seDept').value, startDate: $('#seStart').value, sharePct: $('#sePct').value };
+    if ($('#seRole')) p.role = $('#seRole').value;
+    const r = await call('staffUpdate', p); closeModal(); nav('team');
+    if (r.emailChanged) { if (await confirmBox('Email updated and they have been signed out. Send new login details to ' + p.email + ' now?', 'Send login details')) staffResend(id, true); }
+    else toast('Saved.');
+  });
+}
+async function staffResend(id, skip) {
+  const x = teamRec(id);
+  if (!skip && !await confirmBox('Create a new temporary password for ' + x.name + ' and email it to them? Their current password will stop working.', 'Send login details')) return;
+  showLoader('Sending…');
+  try { const r = await call('staffResendLogin', { adminId: id }); closeModal(); setTimeout(() => loginDetails(r, 'New login details'), 350); } catch (e) { toast(e.message, 'danger'); } finally { hideLoader(); }
+}
+async function staffSuspend(id) {
+  const x = teamRec(id), sus = x.status !== 'Suspended';
+  if (!await confirmBox(sus ? 'Suspend ' + x.name + '? They will be signed out and cannot sign in until reactivated.' : 'Reactivate ' + x.name + '?', sus ? 'Suspend' : 'Reactivate', sus)) return;
+  try { await call('staffUpdate', { adminId: id, status: sus ? 'Suspended' : 'Active' }); closeModal(); toast(sus ? 'Suspended.' : 'Reactivated.'); nav('team'); } catch (e) { toast(e.message, 'danger'); }
+}
+function staffProgs(id) {
+  const x = teamRec(id), have = x.programmes.map(p => p.id);
+  modal('Programmes: ' + esc(x.name), `<div id="spList">${x.programmes.length ? x.programmes.map(p => `<div class="d-flex align-items-center gap-2 py-2 border-bottom"><div class="flex-fill"><div class="fw-semibold small">${esc(p.title)}</div><div class="small-muted">since ${fdate(p.since)}</div></div><input class="form-control form-control-sm" style="width:90px" type="number" min="0" max="100" step="0.5" value="${p.pct}" id="spp_${esc(p.id)}"><span>%</span><button class="btn btn-sm btn-light" onclick="staffAssignSave(this,'${id}','${esc(p.id)}',$('#spp_${esc(p.id)}').value)">Save</button><button class="btn btn-sm btn-light text-danger" title="Remove" onclick="staffUnassign(this,'${id}','${esc(p.id)}')"><i class="fa-solid fa-xmark"></i></button></div>`).join('') : '<div class="small-muted mb-2">No programmes yet.</div>'}</div>
+    <div class="card-x mt-3" style="background:var(--bg)"><div class="fw-bold small mb-2">Assign a programme</div><div class="row g-2"><div class="col-md-6"><select class="form-select" id="spProg">${(S.lk.programmes || []).filter(p => have.indexOf(p.id) < 0).map(p => `<option value="${esc(p.id)}">${esc(p.title)}</option>`).join('')}</select></div><div class="col-6 col-md-2"><input class="form-control" type="number" min="0" max="100" step="0.5" id="spPct" value="${x.sharePct}" title="Share %"></div><div class="col-6 col-md-4"><input class="form-control" type="date" id="spFrom" value="${new Date().toISOString().slice(0, 10)}" title="Earn on payments from"></div></div>
+    <div class="form-text">They earn this % of every successful payment for the programme from the date chosen. Use an earlier date to include past payments.</div><button class="btn btn-grad btn-sm mt-2" onclick="staffAssignSave(this,'${id}',$('#spProg').value,$('#spPct').value,$('#spFrom').value)"><i class="fa-solid fa-plus me-1"></i>Assign</button></div>`, '', 'lg');
+}
+async function staffAssignSave(btn, id, pid, pct, from) {
+  if (!pid) return toast('Choose a programme.', 'warning');
+  await busy(btn, async () => { await call('staffAssign', { adminId: id, programmeId: pid, sharePct: pct, from: from }); S.team = await call('teamList'); toast('Saved.'); staffProgs(id); if (S.sec === 'team') nav('team', undefined, true); });
+}
+async function staffUnassign(btn, id, pid) {
+  if (!await confirmBox('Remove this programme from them? They stop earning from it, and its earnings no longer show on their earnings page. Payouts already recorded are kept.', 'Remove', true)) return staffProgs(id);
+  await busy(btn, async () => { await call('staffAssign', { adminId: id, programmeId: pid, remove: true }); S.team = await call('teamList'); toast('Removed.'); staffProgs(id); });
+}
+function staffLetter(id) {
+  const x = teamRec(id);
+  modal('Appointment letter: ' + esc(x.name), `<div class="row g-3"><div class="col-md-6"><label class="form-label">Job title</label><input class="form-control" id="slTitle" value="${esc(x.title)}"></div><div class="col-md-3"><label class="form-label">Start date</label><input class="form-control" type="date" id="slStart" value="${esc(String(x.startDate || '').slice(0, 10))}"></div><div class="col-md-3"><label class="form-label">Earning %</label><input class="form-control" type="number" min="0" max="100" step="0.5" id="slPct" value="${x.sharePct}"></div>
+    <div class="col-12"><label class="form-label">Additional terms for this person (optional)</label><textarea class="form-control" id="slTerms" rows="4" placeholder="e.g. You will teach two weekend cohorts per quarter. Probation period: 3 months.">${esc(x.letterTerms || '')}</textarea><div class="form-text">Goes where {{terms}} is in the letter template. Edit the template under Team → Letter & ID card templates.</div></div></div>`,
+    `<button class="btn btn-light" onclick="staffDocsView('${id}', true)"><i class="fa-solid fa-eye me-1"></i>Preview</button><button class="btn btn-grad" onclick="staffLetterSave(this,'${id}')"><i class="fa-solid fa-paper-plane me-1"></i>${x.letterIssued ? 'Re-issue letter' : 'Issue letter'}</button>`, 'lg');
+  call('staffDocs', { adminId: id }).then(dc => { if ($('#slTerms') && !$('#slTerms').value) $('#slTerms').value = dc.letterTerms || ''; }).catch(() => {});
+}
+async function staffLetterSave(btn, id) {
+  await busy(btn, async () => { await call('staffLetterIssue', { adminId: id, title: $('#slTitle').value, startDate: $('#slStart').value, sharePct: $('#slPct').value, terms: $('#slTerms').value }); closeModal(); toast('Letter issued. They have been notified. 📄'); nav('team'); });
+}
+async function staffDocsView(id, draft) {
+  const terms = draft && $('#slTerms') ? { terms: $('#slTerms').value, title: $('#slTitle').value, pct: $('#slPct').value, start: $('#slStart').value } : null;
+  modal('Documents', spin(), '', 'xl');
+  try {
+    const dc = await call('staffDocs', { adminId: id });
+    if (terms) { dc.letterTerms = terms.terms; dc.staff.title = terms.title; dc.staff.sharePct = terms.pct; dc.staff.startDate = terms.start || dc.staff.startDate; dc.canSeeLetter = true; }
+    S.viewDocs = dc; await docsView($('#mBody'), dc);
+  } catch (e) { $('#mBody').innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
+}
+async function staffEarnView(id) {
+  modal('Earnings', spin(), '', 'xl');
+  try {
+    const e = await call('staffEarnings', { adminId: id }); S.earn = e; const st = e.staff;
+    $('#mTitle').innerHTML = `<div class="d-flex align-items-center gap-2">${staffPhoto(st.photo, st.name, 34)}Earnings: ${esc(st.name)}</div>`;
+    $('#mBody').innerHTML = `<div class="card-x mb-4" style="background:var(--bg)"><div class="row g-3 align-items-end"><div class="col-12 small">${st.bankName || st.accountNumber ? `<i class="fa-solid fa-building-columns me-1"></i>Pay to: <b>${esc(st.accountName)}</b> · ${esc(st.bankName)} · <b>${esc(st.accountNumber)}</b>` : '<span class="text-warning"><i class="fa-solid fa-triangle-exclamation me-1"></i>No bank details on their profile yet.</span>'}</div>
+      <div class="col-md-3"><label class="form-label small">Amount paid (₦)</label><input class="form-control" type="number" min="1" id="poAmt" value="${Math.max(0, Math.round(e.balance))}"></div><div class="col-md-3"><label class="form-label small">For period</label><input class="form-control" id="poPer" value="${new Date().toLocaleDateString('en-GB', { month: 'long', year: 'numeric' })}"></div>
+      <div class="col-md-2"><label class="form-label small">Date paid</label><input class="form-control" type="date" id="poDate" value="${new Date().toISOString().slice(0, 10)}"></div><div class="col-md-2"><label class="form-label small">Reference</label><input class="form-control" id="poRef"></div><div class="col-md-2"><button class="btn btn-grad w-100" onclick="payoutSave(this,'${id}')"><i class="fa-solid fa-check me-1"></i>Record</button></div>
+      <div class="col-12 small-muted">Record a payout after you have sent the money. Payouts cannot be deleted; record a correction if needed.</div></div></div>` + earningsHtml(e, true);
+  } catch (err) { $('#mBody').innerHTML = `<div class="alert alert-danger">${esc(err.message)}</div>`; }
+}
+async function payoutSave(btn, id) {
+  const amt = Number($('#poAmt').value);
+  if (!(amt > 0)) return toast('Enter the amount paid.', 'warning');
+  if (!await confirmBox('Record a payout of ' + money(amt) + '? They will be notified.', 'Record payout')) return;
+  await busy(btn, async () => { await call('payoutRecord', { adminId: id, amount: amt, period: $('#poPer').value, paidAt: $('#poDate').value, reference: $('#poRef').value, method: 'Bank transfer' }); toast('Payout recorded. 💸'); staffEarnView(id); S.team = await call('teamList'); });
+}
+// Templates
+const LETTER_FIELDS = ['name', 'first_name', 'title', 'title_upper', 'academy', 'start_date', 'share_pct', 'terms', 'staff_no', 'programmes', 'department', 'email', 'date'];
+function drawTeamTemplates() {
+  const c = S.team.cfg, d = S.team.docs;
+  $('#teamBody').innerHTML = `<div class="row g-4"><div class="col-xl-7"><form class="card-x mb-4" onsubmit="saveTeamTpl(event)"><h6 class="ttl"><i class="fa-solid fa-file-signature text-primary"></i>Appointment letter</h6>
+      <label class="form-label">Letter text</label><textarea class="form-control font-monospace small" name="APPOINTMENT_LETTER" id="tplLetter" rows="16" oninput="tplPreview()">${esc(c.APPOINTMENT_LETTER || S.team.letterDefault)}</textarea>
+      <div class="small-muted mt-1 mb-2">Leave a blank line between paragraphs. A line in CAPITALS becomes a heading. Click to insert:</div><div class="d-flex flex-wrap gap-1 mb-3">${LETTER_FIELDS.map(f => `<button type="button" class="btn btn-sm btn-light py-0" onclick="insField('{{${f}}}')">{{${f}}}</button>`).join('')}<button type="button" class="btn btn-sm btn-link py-0" onclick="$('#tplLetter').value=S.team.letterDefault;tplPreview()">Reset to default</button></div>
+      <div class="row g-3"><div class="col-md-6"><label class="form-label">Signatory name</label><input class="form-control" name="LETTER_SIGNATORY" value="${esc(c.LETTER_SIGNATORY || d.signatory)}" oninput="tplPreview()"></div><div class="col-md-6"><label class="form-label">Signatory title</label><input class="form-control" name="LETTER_SIGNATORY_TITLE" value="${esc(c.LETTER_SIGNATORY_TITLE || d.signatoryTitle)}" oninput="tplPreview()"></div>
+      <div class="col-12"><label class="form-label">Signature image</label><div class="d-flex align-items-center gap-3">${d.signature ? `<img src="${esc(d.signature)}" style="height:44px;max-width:180px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:8px;padding:4px">` : ''}<input class="form-control" type="file" accept="image/png,image/jpeg,image/webp" id="sigFile"></div><div class="form-text">A PNG with a transparent background looks best. Used on letters and ID cards.</div></div></div>
+      <h6 class="ttl mt-4"><i class="fa-solid fa-id-badge text-primary"></i>Staff ID card</h6>
+      <div class="row g-3"><div class="col-md-4"><label class="form-label">Design</label><select class="form-select" name="ID_CARD_TEMPLATE" onchange="tplPreview()"><option value="modern" ${c.ID_CARD_TEMPLATE === 'modern' ? 'selected' : ''}>Modern (round photo)</option><option value="classic" ${c.ID_CARD_TEMPLATE === 'classic' ? 'selected' : ''}>Classic (side band)</option></select></div><div class="col-md-4"><label class="form-label">Colour</label><input class="form-control form-control-color w-100" type="color" name="ID_CARD_COLOR" value="${esc(c.ID_CARD_COLOR)}" oninput="tplPreview()"></div><div class="col-md-4"><label class="form-label">Valid for (years)</label><input class="form-control" type="number" min="1" max="10" name="ID_VALID_YEARS" value="${esc(c.ID_VALID_YEARS)}" oninput="tplPreview()"></div>
+      <div class="col-12"><label class="form-label">Back of card text</label><textarea class="form-control" name="ID_CARD_BACK" rows="3" oninput="tplPreview()">${esc(c.ID_CARD_BACK || d.idBack)}</textarea></div>
+      <div class="col-md-6"><label class="form-label">Staff number prefix</label><input class="form-control text-uppercase" name="STAFF_ID_PREFIX" maxlength="8" value="${esc(c.STAFF_ID_PREFIX)}" placeholder="e.g. BPA"><div class="form-text">Staff numbers look like BPA/INS/0004.</div></div><div class="col-md-6"><label class="form-label">Default instructor share (%)</label><input class="form-control" type="number" min="0" max="100" step="0.5" name="DEFAULT_SHARE_PCT" value="${esc(c.DEFAULT_SHARE_PCT)}"></div></div>
+      <h6 class="ttl mt-4"><i class="fa-solid fa-comments text-primary"></i>Messages</h6><div class="form-check form-switch"><input class="form-check-input" type="checkbox" id="dmStud" ${c.DM_STUDENTS ? 'checked' : ''}><label class="form-check-label" for="dmStud">Let students message other students (they can always message staff and instructors)</label></div>
+      <button class="btn btn-grad mt-4" type="submit">Save templates</button></form></div>
+    <div class="col-xl-5"><div class="card-x" style="position:sticky;top:80px"><h6 class="ttl"><i class="fa-solid fa-eye text-primary"></i>Preview</h6><div id="tplPrev">${spin()}</div></div></div></div>`;
+  tplPreview();
+}
+function insField(f) { const t = $('#tplLetter'); const a = t.selectionStart || 0; t.value = t.value.slice(0, a) + f + t.value.slice(t.selectionEnd || a); t.focus(); t.selectionStart = t.selectionEnd = a + f.length; tplPreview(); }
+let _tplT = null;
+function tplPreview() {
+  clearTimeout(_tplT);
+  _tplT = setTimeout(async () => {
+    const f = $('#teamBody form'); if (!f) return;
+    const v = Object.fromEntries(new FormData(f).entries()), d = Object.assign({}, S.team.docs, { letter: v.APPOINTMENT_LETTER, signatory: v.LETTER_SIGNATORY, signatoryTitle: v.LETTER_SIGNATORY_TITLE, idColor: v.ID_CARD_COLOR, idTemplate: v.ID_CARD_TEMPLATE, idValidYears: v.ID_VALID_YEARS, idBack: v.ID_CARD_BACK });
+    const me = S.team.staff.find(x => x.userId === S.user.userId) || S.team.staff[0] || {};
+    const dc = { docs: d, staff: Object.assign({ name: 'Ada Okafor', title: 'Instructor', staffNo: (v.STAFF_ID_PREFIX || 'ACA').toUpperCase() + '/INS/0007', email: 'ada@example.com', sharePct: v.DEFAULT_SHARE_PCT || 40, startDate: new Date().toISOString().slice(0, 10), department: 'Data Analytics', role: 'INSTRUCTOR' }, me.photo ? { photo: me.photo } : {}), letterTerms: 'You will teach two weekend cohorts each quarter.', letterIssued: '', programmes: ['Power BI Masterclass'], verifyUrl: S.team.docs.website };
+    if (!S.tplImgs) S.tplImgs = await docImgs(dc);
+    const host = $('#tplPrev'); if (!host) return;
+    host.innerHTML = `<div class="d-flex gap-2 justify-content-center mb-3"><div style="width:150px">${fitBox(idCardHtml(dc, 'front', S.tplImgs), IDW, IDH)}</div><div style="width:150px">${fitBox(idCardHtml(dc, 'back', S.tplImgs), IDW, IDH)}</div></div><div class="letter-box">${fitBox(letterHtml(dc, S.tplImgs), LW, LH)}</div>`;
+    fitDesigns(host);
+  }, 250);
+}
+async function saveTeamTpl(ev) {
+  ev.preventDefault();
+  const f = ev.target, v = Object.fromEntries(new FormData(f).entries());
+  v.DM_STUDENTS = $('#dmStud').checked; v.STAFF_ID_PREFIX = String(v.STAFF_ID_PREFIX || '').toUpperCase().replace(/[^A-Z0-9]/g, '');
+  if (v.APPOINTMENT_LETTER.trim() === String(S.team.letterDefault).trim()) v.APPOINTMENT_LETTER = '';
+  await busy($('button[type=submit]', f), async () => {
+    const payload = { settings: v }, sf = $('#sigFile');
+    if (sf && sf.files[0]) payload._uploads = { LETTER_SIGNATURE_URL: await readFile(sf.files[0]) };
+    await call('saveSettings', payload); S.tplImgs = null; toast('Templates saved.'); nav('team', 'templates');
+  });
+}
+// ───────────── HELPDESK
+const TK_COLORS = { 'Open': 'bs-primary', 'In progress': 'bs-purple', 'Waiting on you': 'bs-warning', 'Resolved': 'bs-success', 'Closed': 'bs-secondary' };
+function tkBadge(s) { return `<span class="badge-s ${TK_COLORS[s] || 'bs-secondary'}">${esc(s)}</span>`; }
+async function helpdeskPage(main, arg) {
+  if (arg) return ticketPage(main, arg);
+  const d = await call('ticketList'); S.tk = d; S.tkF = S.tkF || 'active';
+  const isStaff = d.admin, f = S.tkF, list = d.tickets.filter(t => f === 'all' ? true : f === 'active' ? ['Resolved', 'Closed'].indexOf(t.status) < 0 : ['Resolved', 'Closed'].indexOf(t.status) >= 0);
+  main.innerHTML = pageHead('Helpdesk', isStaff ? 'Support requests from learners and staff. Reply, assign and resolve.' : 'Need help? Open a ticket and our team will reply here and by email.', `<button class="btn btn-grad" onclick="ticketNew()"><i class="fa-solid fa-plus me-1"></i>New ticket</button>`) +
+    `<div class="d-flex flex-wrap gap-2 mb-3">${[['active', 'Active'], ['done', 'Resolved'], ['all', 'All']].map(x => `<button class="btn btn-sm ${f === x[0] ? 'btn-grad' : 'btn-light'}" onclick="S.tkF='${x[0]}';nav('helpdesk',undefined,true)">${x[1]} <span class="opacity-75">${d.tickets.filter(t => x[0] === 'all' ? true : x[0] === 'active' ? ['Resolved', 'Closed'].indexOf(t.status) < 0 : ['Resolved', 'Closed'].indexOf(t.status) >= 0).length}</span></button>`).join('')}</div>
+    <div class="card-x">${list.length ? `<div class="tbl-wrap"><table class="tbl"><thead><tr><th>Ticket</th>${isStaff ? '<th>From</th>' : ''}<th>Category</th><th>Status</th>${isStaff ? '<th>Assigned</th>' : ''}<th>Updated</th></tr></thead><tbody>${list.map(t => `<tr class="cur" onclick="nav('helpdesk','${esc(t.id)}')"><td><div class="fw-semibold">${t.priority === 'Urgent' ? '<i class="fa-solid fa-fire text-danger me-1" title="Urgent"></i>' : ''}${esc(t.subject)}</div><div class="small-muted">${esc(t.id)}</div></td>${isStaff ? `<td>${esc(t.user)}<div class="small-muted">${esc(t.role)}</div></td>` : ''}<td class="small">${esc(t.category)}</td><td>${tkBadge(t.status)}</td>${isStaff ? `<td class="small">${esc(t.assignee || '—')}</td>` : ''}<td class="small-muted">${ago(t.last)}${t.lastBy ? '<div>by ' + esc(t.lastBy) + '</div>' : ''}</td></tr>`).join('')}</tbody></table></div>`
+      : empty('fa-headset', f === 'active' ? 'No open tickets' : 'No tickets', isStaff ? 'New support requests will appear here.' : 'If something is not working, or you have a question about payments, classes or certificates, open a ticket.', `<button class="btn btn-grad" onclick="ticketNew()">New ticket</button>`)}</div>`;
+}
+function ticketNew() {
+  const cats = (S.tk && S.tk.categories) || ['Payments & refunds', 'Courses & materials', 'Live classes', 'Certificates', 'Account & login', 'Technical problem', 'Other'];
+  modal('<i class="fa-solid fa-headset me-2"></i>New support ticket', `<div class="row g-3"><div class="col-md-7"><label class="form-label">What is it about?</label><select class="form-select" id="tkCat">${cats.map(c => `<option>${esc(c)}</option>`).join('')}</select></div><div class="col-md-5"><label class="form-label">Priority</label><select class="form-select" id="tkPri"><option>Normal</option><option>Urgent</option></select></div>
+    <div class="col-12"><label class="form-label">Subject</label><input class="form-control" id="tkSub" maxlength="160" placeholder="e.g. I paid but my course is not showing"></div><div class="col-12"><label class="form-label">Describe the problem</label><textarea class="form-control" id="tkBody" rows="6" maxlength="5000" placeholder="What happened, what you expected, and any payment reference or error message."></textarea></div></div>`,
+    `<button class="btn btn-light" data-bs-dismiss="modal">Cancel</button><button class="btn btn-grad" onclick="ticketCreate(this)"><i class="fa-solid fa-paper-plane me-1"></i>Submit</button>`, 'lg');
+}
+async function ticketCreate(btn) {
+  await busy(btn, async () => { const r = await call('ticketCreate', { category: $('#tkCat').value, priority: $('#tkPri').value, subject: $('#tkSub').value, body: $('#tkBody').value }); closeModal(); toast('Ticket ' + r.id + ' submitted. We will reply soon.'); nav('helpdesk', r.id); });
+}
+async function ticketPage(main, id) {
+  const d = await call('ticketGet', { id }), t = d.ticket, sv = d.staffView;
+  if (sv && !S.tk) { try { S.tk = await call('ticketList'); } catch (e) {} }
+  main.innerHTML = `<div class="mb-3"><a class="small fw-semibold" onclick="nav('helpdesk')"><i class="fa-solid fa-arrow-left me-1"></i>All tickets</a></div>
+    <div class="row g-4"><div class="col-lg-8"><div class="card-x"><div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><div><h5 class="fw-bold mb-1">${esc(t.subject)}</h5><div class="small-muted">${esc(t.id)} · ${esc(t.category)} · opened ${fdate(t.date)}</div></div><div>${tkBadge(t.status)}</div></div>
+      <div class="tk-thread">${d.messages.map(m => `<div class="tk-msg ${m.staff ? 'staff' : ''} ${m.internal ? 'internal' : ''}"><div class="d-flex align-items-center gap-2 mb-1">${m.staff ? staffPhoto(m.photo, m.name, 26) : `<div class="avatar" style="width:26px;height:26px;font-size:11px">${esc(initials(m.name))}</div>`}<b class="small">${esc(m.name)}</b>${m.staff ? '<span class="badge-s bs-purple">Support</span>' : ''}${m.internal ? '<span class="badge-s bs-warning"><i class="fa-solid fa-lock me-1"></i>Internal note</span>' : ''}<span class="small-muted ms-auto">${ago(m.date)}</span></div><div class="small" style="white-space:pre-wrap">${esc(m.body)}</div></div>`).join('')}</div>
+      <div class="mt-3"><textarea class="form-control" id="tkReply" rows="4" maxlength="5000" placeholder="${sv ? 'Write a reply to ' + esc(firstName(t.user)) + '…' : 'Add a reply…'}"></textarea>
+      <div class="d-flex flex-wrap align-items-center gap-2 mt-2">${sv ? `<div class="form-check me-2"><input class="form-check-input" type="checkbox" id="tkInt"><label class="form-check-label small" for="tkInt">Internal note (staff only)</label></div><select class="form-select form-select-sm" id="tkSt" style="width:auto;min-width:170px">${TICKET_ST.map(s => `<option ${s === 'Waiting on you' ? 'selected' : ''}>${s}</option>`).join('')}</select>` : ''}<button class="btn btn-grad ms-auto" onclick="ticketReply(this,'${esc(t.id)}')"><i class="fa-solid fa-paper-plane me-1"></i>Send</button></div></div></div></div>
+    <div class="col-lg-4"><div class="card-x"><dl class="kv mb-0"><dt>From</dt><dd>${esc(t.user)}<div class="small-muted">${esc(t.role)}${sv ? ' · ' + esc(t.email) : ''}</div></dd><dt>Priority</dt><dd>${t.priority === 'Urgent' ? '<span class="text-danger fw-bold">Urgent</span>' : 'Normal'}</dd><dt>Assigned to</dt><dd>${esc(t.assignee || 'Support team')}</dd><dt>Last update</dt><dd>${ago(t.last)}</dd></dl>
+      ${sv && S.tk && S.tk.admin ? `<hr><label class="form-label small">Status</label><select class="form-select form-select-sm mb-2" id="tkSet">${TICKET_ST.map(s => `<option ${s === t.status ? 'selected' : ''}>${s}</option>`).join('')}</select><label class="form-label small">Assign to</label><select class="form-select form-select-sm mb-2" id="tkAs"><option value="">Support team</option>${(S.tk.staff || []).map(u => `<option value="${esc(u.userId)}" ${u.userId === t.assignedTo ? 'selected' : ''}>${esc(u.name)}</option>`).join('')}</select><label class="form-label small">Priority</label><select class="form-select form-select-sm mb-3" id="tkPr"><option ${t.priority !== 'Urgent' ? 'selected' : ''}>Normal</option><option ${t.priority === 'Urgent' ? 'selected' : ''}>Urgent</option></select><button class="btn btn-soft btn-sm w-100" onclick="ticketSet(this,'${esc(t.id)}')">Update ticket</button>
+      ${t.userId ? `<button class="btn btn-light btn-sm w-100 mt-2" onclick="nav('messages','to:${esc(t.userId)}')"><i class="fa-solid fa-comments me-1"></i>Message ${esc(firstName(t.user))} directly</button>` : ''}` : ''}</div></div></div>`;
+}
+const TICKET_ST = ['Open', 'In progress', 'Waiting on you', 'Resolved', 'Closed'];
+async function ticketReply(btn, id) {
+  const body = $('#tkReply').value.trim(); if (!body) return toast('Write a reply first.', 'warning');
+  await busy(btn, async () => { await call('ticketReply', { id, body, internal: $('#tkInt') ? $('#tkInt').checked : false, status: $('#tkSt') ? $('#tkSt').value : '' }); toast('Sent.'); nav('helpdesk', id, false); });
+}
+async function ticketSet(btn, id) {
+  await busy(btn, async () => { await call('ticketUpdate', { id, status: $('#tkSet').value, assignedTo: $('#tkAs').value, priority: $('#tkPr').value }); toast('Ticket updated.'); nav('helpdesk', id, false); });
+}
+ADMIN_PAGES.helpdesk = helpdeskPage; STUDENT_PAGES.helpdesk = helpdeskPage;
+// ───────────── DIRECT MESSAGES
+async function messagesPage(main, arg) {
+  S.dm = S.dm || {};
+  const th = await call('msgThreads'); S.dm.threads = th;
+  let open = '';
+  if (arg && String(arg).indexOf('to:') === 0) { try { const r = await call('msgOpen', { toUserId: String(arg).slice(3) }); open = r.id; S.dm.cur = r; } catch (e) { toast(e.message, 'danger'); } }
+  else if (arg) open = arg;
+  main.innerHTML = `<div class="dm ${open ? 'has-open' : ''}" id="dmRoot"><div class="dm-list"><div class="d-flex align-items-center gap-2 p-3 border-bottom"><h5 class="fw-bold mb-0 flex-fill">Messages</h5><button class="btn btn-grad btn-sm" onclick="dmNew()"><i class="fa-solid fa-pen-to-square me-1"></i>New</button></div><div id="dmThreads"></div></div>
+    <div class="dm-pane" id="dmPane">${open ? spin() : `<div class="dm-empty">${empty('fa-comments', 'Your messages', S.user.role === 'STUDENT' ? 'Message your instructors and the academy team directly.' : 'Chat directly with learners, instructors and staff.', `<button class="btn btn-grad" onclick="dmNew()">Start a conversation</button>`)}</div>`}</div></div>`;
+  dmDrawThreads(open);
+  if (open) await dmOpen(open, true);
+  clearInterval(S.dmTimer);
+  S.dmTimer = setInterval(dmPoll, 12000);
+}
+function dmDrawThreads(active) {
+  const h = $('#dmThreads'); if (!h) return;
+  const th = S.dm.threads || [];
+  h.innerHTML = th.length ? th.map(t => `<a class="dm-th ${t.id === active ? 'on' : ''} ${t.unread ? 'unread' : ''}" onclick="dmGo('${esc(t.id)}')">${staffPhoto(t.photo, t.name, 42)}<div class="flex-fill min-w-0"><div class="d-flex gap-2"><b class="text-truncate flex-fill">${esc(t.name)}</b><span class="small-muted text-nowrap">${t.lastAt ? ago(t.lastAt) : ''}</span></div><div class="d-flex gap-2"><div class="small-muted text-truncate flex-fill">${t.lastMine ? 'You: ' : ''}${esc(t.last || '')}</div>${t.unread ? `<span class="dm-n">${t.unread}</span>` : ''}</div><div class="small" style="color:var(--blue);font-size:11px">${esc(t.role)}</div></div></a>`).join('')
+    : '<div class="p-4 small-muted text-center">No conversations yet.</div>';
+}
+function dmGo(id) { setUrl(secPath('messages', id)); S.navArg = id; dmOpen(id); }
+async function dmOpen(id, first) {
+  const root = $('#dmRoot'); if (!root) return;
+  root.classList.add('has-open');
+  if (!first || !S.dm.cur || S.dm.cur.id !== id) { $('#dmPane').innerHTML = spin(); }
+  try {
+    const r = (first && S.dm.cur && S.dm.cur.id === id) ? S.dm.cur : await call('msgOpen', { conversationId: id });
+    S.dm.cur = r; S.dm.open = id;
+    const w = r.with;
+    $('#dmPane').innerHTML = `<div class="dm-head"><button class="btn btn-light btn-sm d-md-none" onclick="dmBack()"><i class="fa-solid fa-arrow-left"></i></button>${staffPhoto(w.photo, w.name, 40)}<div class="min-w-0"><div class="fw-bold text-truncate">${esc(w.name)}</div><div class="small-muted">${esc(w.role)}${w.title ? ' · ' + esc(w.title) : ''}</div></div></div>
+      <div class="dm-msgs" id="dmMsgs">${dmMsgsHtml(r.messages)}</div>
+      <div class="dm-comp"><textarea class="form-control" id="dmText" rows="1" maxlength="4000" placeholder="Write a message…" onkeydown="dmKey(event)" oninput="this.style.height='auto';this.style.height=Math.min(140,this.scrollHeight)+'px'"></textarea><button class="btn btn-grad" onclick="dmSend(this)" title="Send"><i class="fa-solid fa-paper-plane"></i></button></div>`;
+    dmScroll(); const t = S.dm.threads.find(x => x.id === id); if (t) t.unread = 0; dmDrawThreads(id); refreshMsgDot();
+    if (window.innerWidth > 768) $('#dmText').focus();
+  } catch (e) { $('#dmPane').innerHTML = `<div class="alert alert-danger m-3">${esc(e.message)}</div>`; }
+}
+function dmMsgsHtml(ms) {
+  let last = '';
+  return ms.length ? ms.map(m => { const day = fdate(m.date), sep = day !== last ? `<div class="dm-day">${day}</div>` : ''; last = day; return sep + `<div class="dm-b ${m.mine ? 'me' : ''}"><div class="dm-t">${esc(m.body)}</div><div class="dm-meta">${toDate(m.date) ? toDate(m.date).toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' }) : ''}${m.mine ? ` <i class="fa-solid ${m.read ? 'fa-check-double text-info' : 'fa-check'}"></i>` : ''}</div></div>`; }).join('')
+    : '<div class="small-muted text-center my-4">Say hello 👋</div>';
+}
+function dmScroll() { const m = $('#dmMsgs'); if (m) m.scrollTop = m.scrollHeight; }
+function dmBack() { const r = $('#dmRoot'); if (r) r.classList.remove('has-open'); S.dm.open = ''; setUrl(secPath('messages')); }
+function dmKey(e) { if (e.key === 'Enter' && !e.shiftKey && window.innerWidth > 768) { e.preventDefault(); dmSend(); } }
+async function dmSend(btn) {
+  const ta = $('#dmText'), body = ta ? ta.value.trim() : ''; if (!body || !S.dm.cur) return;
+  ta.value = ''; ta.style.height = 'auto';
+  S.dm.cur.messages.push({ mine: true, body: body, date: new Date().toISOString(), read: false, pending: true });
+  $('#dmMsgs').innerHTML = dmMsgsHtml(S.dm.cur.messages); dmScroll();
+  try {
+    await call('msgSend', { conversationId: S.dm.cur.id, body });
+    S.dm.threads = await call('msgThreads'); dmDrawThreads(S.dm.cur.id);
+  } catch (e) { toast(e.message, 'danger'); ta.value = body; S.dm.cur.messages.pop(); $('#dmMsgs').innerHTML = dmMsgsHtml(S.dm.cur.messages); }
+}
+async function dmPoll() {
+  if (S.sec !== 'messages' || !$('#dmRoot')) { clearInterval(S.dmTimer); return; }
+  if (document.hidden) return;
+  try {
+    const th = await call('msgThreads'); const changed = JSON.stringify(th) !== JSON.stringify(S.dm.threads); S.dm.threads = th;
+    if (changed) dmDrawThreads(S.dm.open);
+    if (S.dm.open && S.dm.cur) {
+      const t = th.find(x => x.id === S.dm.open);
+      if ((t && t.unread) || changed) { const r = await call('msgOpen', { conversationId: S.dm.open }); if (r.messages.length !== S.dm.cur.messages.length || JSON.stringify(r.messages.map(m => m.read)) !== JSON.stringify(S.dm.cur.messages.map(m => m.read))) { S.dm.cur = r; const box = $('#dmMsgs'); if (box) { const atEnd = box.scrollHeight - box.scrollTop - box.clientHeight < 80; box.innerHTML = dmMsgsHtml(r.messages); if (atEnd) dmScroll(); } } if (t) t.unread = 0; dmDrawThreads(S.dm.open); }
+    }
+    refreshMsgDot();
+  } catch (e) {}
+}
+async function dmNew() {
+  modal('<i class="fa-solid fa-pen-to-square me-2"></i>New message', `<input class="form-control mb-3" id="dmQ" placeholder="Search by name…" oninput="clearTimeout(S.dmQT);S.dmQT=setTimeout(dmSearch,250)"><div id="dmC">${spin()}</div>`, '', '');
+  dmSearch();
+}
+async function dmSearch() {
+  const q = $('#dmQ') ? $('#dmQ').value : '';
+  try {
+    const cs = await call('msgContacts', { q });
+    $('#dmC').innerHTML = cs.length ? `<div class="list-group">${cs.map(c => `<button class="list-group-item list-group-item-action d-flex align-items-center gap-3" onclick="closeModal();nav('messages','to:${esc(c.userId)}')">${staffPhoto(c.photo, c.name, 36)}<div class="text-start min-w-0"><div class="fw-semibold">${esc(c.name)}</div><div class="small-muted text-truncate">${esc(c.role)}${c.title ? ' · ' + esc(c.title) : ''}</div></div></button>`).join('')}</div>` : '<div class="small-muted">No one found.</div>';
+  } catch (e) { $('#dmC').innerHTML = `<div class="alert alert-danger">${esc(e.message)}</div>`; }
+}
+async function refreshMsgDot() {
+  try { const r = await call('msgUnread'); const d = $('#msgDot'); if (d) { d.textContent = r.unread > 9 ? '9+' : r.unread; d.classList.toggle('d-none', !r.unread); } } catch (e) {}
+}
+ADMIN_PAGES.messages = messagesPage; STUDENT_PAGES.messages = messagesPage;
+
 // ───────────── STUDENT ACCESS LEVELS
 const FEATURE_OF = { materials: 'materials', classes: 'classes', recordings: 'recordings', assignments: 'assignments', quizzes: 'quizzes', tutor: 'tutor', jobs: 'jobs', community: 'community', cv: 'cv' };
 function canUse(sec) {
@@ -7001,6 +7620,7 @@ async function init() {
   if (p.page === 'verify-email' && p.token) return doVerifyEmail(p.token);
   if (p.page === 'reset' && p.token) { renderPublic(true); return setTimeout(() => openAuth('reset', p.token), 300); }
   if (p.page === 'cert') return renderCertVerify(p.code || '');
+  if (p.page === 'staff') return renderStaffVerify(p.code || '');
   if (p.page === 'class' && p.c && p.t) return openHubLink(p);
   if (p.page === 'join' && p.p && p.k) return renderJoinPage(p.p, p.k);
   if (p.page === 'r' && p.u) return handleTrackedLink(p);
